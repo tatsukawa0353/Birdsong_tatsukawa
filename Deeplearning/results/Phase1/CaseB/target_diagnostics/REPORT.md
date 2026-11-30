@@ -37,3 +37,7 @@
 主要学習は[3targets_3d4d](../3targets_3d4d/REPORT.md)の54runである。T1=b2_c10、T2=b3_c10を既存候補から引き継ぎ、T3は最新実験の新規Target。T1/T2は最新のpreflight/T1/target.npzとpreflight/T2/target.npzへ正本を移し、旧候補参照は相対symlinkで保持する。移行監査はファイルhash・波形・全配列の一致を確認する。新しい音を生成してoracleをやり直したわけではなく、当時のoracle=0の監査記録を保持した。
 
 Case Aと異なるTargetであり、A/B誤差の大小から2音源構造の優位性を結論づけない。[全体の移行記録](../../../maintenance/20261126/README.md)。
+
+## 2026-11-30：右ε拡張とT3候補の追加物理診断
+
+[epsilon_right_20261130/REPORT.md](epsilon_right_20261130/REPORT.md)：右ε=8e7/1e8/1.2e8/1.4e8 × p_s=2.5e6/3e6の指定8条件を各0.20秒計算した。全8条件で左右の持続変動proxyを満たす。視覚評価用の第一候補C3、第二候補C7を提示するが、左右で共通する周期と高調波を区別し、独立した異なる基本周波数を確認したとは扱わない。正式T3は未確定、既存のTarget・学習成果・探索域は保持、追加RL学習と指定外探索は0。
