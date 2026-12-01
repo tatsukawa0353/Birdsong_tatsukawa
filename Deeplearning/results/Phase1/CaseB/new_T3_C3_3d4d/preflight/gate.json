@@ -1,0 +1,88 @@
+{
+  "C3": {
+    "passed": true,
+    "features": {
+      "peak": 1852234.0206557517,
+      "late_ac_ratio": 0.26648469011392445,
+      "detrended_ac_ratio": 0.2664845735724765,
+      "sustained_proxy": true,
+      "eligible": true,
+      "spectral_entropy": 0.371807740430076,
+      "spectral_peak_count": 6,
+      "dominant_frequency_Hz": 3466.7968749999995,
+      "left_motion_periodic_proxy": true,
+      "right_motion_periodic_proxy": true,
+      "motion_detrended_std": [
+        0.007831088188403354,
+        65.25734707391645,
+        0.009377777891879371,
+        113.80657595176493
+      ]
+    },
+    "controls": [
+      35000000.0,
+      120000000.0,
+      2500000.0,
+      49000.0,
+      49000.0
+    ],
+    "target_sha256": "60d3acb3859d5eb7e06d767dba530bb30adbcf038cdbf1c20674d25956617dc5",
+    "target_path": "results/Phase1/CaseB/target_diagnostics/epsilon_right_20261130/raw/C3.npz",
+    "oracle_components": {
+      "log_spectral": 0.0,
+      "envelope": 0.0,
+      "total": 0.0,
+      "target_silent": false,
+      "generated_silent": false
+    },
+    "oracle_J": 0.0,
+    "native_coefficients": {
+      "alpha_l": 1200000.0,
+      "beta_l": 1500.0,
+      "alpha_r": 1200000.0,
+      "beta_r": 1500.0,
+      "f0_l": 49000.0,
+      "f0_r": 49000.0,
+      "epsilon_l": 35000000.0,
+      "epsilon_r": 120000000.0,
+      "ps_l": 2500000.0,
+      "ps_r": 2500000.0,
+      "tau_l": 0.0001,
+      "tau_r": 0.0001,
+      "x0_l": 0.02,
+      "x0_r": 0.02,
+      "D_l": 0.01,
+      "D_r": 0.01,
+      "dt": 1e-07,
+      "gamma": 0.9,
+      "history_size": 1142.0,
+      "history_max_abs": 0.0,
+      "state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_l": 0.0,
+      "source_r": 0.0,
+      "next_delayed_pi": 0.0
+    },
+    "arrays_compared": [
+      "audio",
+      "controls",
+      "physical_controls",
+      "state_end_blocks",
+      "motion_mean",
+      "motion_std",
+      "source_end_blocks",
+      "diagnostic_samples",
+      "diagnostic_moments",
+      "diagnostic_channels"
+    ],
+    "all_arrays_exact": true,
+    "initial_coefficients_exact": true,
+    "format_difference": "Original has native_pressure/filter_sos/final_filter_state; oracle retains all common diagnostic fields without copying2M native pressure samples."
+  }
+}
