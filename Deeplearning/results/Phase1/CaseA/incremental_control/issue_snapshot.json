@@ -1,0 +1,28 @@
+{
+  "retrieved_date": "2026-12-01",
+  "issue": {
+    "id": 6720842925,
+    "url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/29",
+    "title": "[RL/Phase 1] Case A・3D逐次増減量制御：制限/広域 × 絶対誤差/改善量報酬（SAC128・12run）",
+    "issue_number": 29,
+    "body": "## 目的・背景\nIssue #26 は過去の minJ 候補を中心とした局所探索であり、隣接 step 間の変化量制限ではなかった。今回検証するのは、直前に適用した制御値を基準に、Actor が3変数の増減量を出力し、複数 step で目標音に近づく操作を獲得する方法。\n従来の音響誤差報酬を残し、改善量報酬を追加する。Case A の一定制御のみ。波形内の時変制御、Case B、実録音、f0の2値化は今回対象外。\n既存 #23/#26 の結果は読み取り専用とし、新規12runを事前固定。成否によらず結果を残し、追加調整・再始動・都合のよいseed選別をしない。\n\n## 1. Target・物理・音響評価（従来と同一）\n- #26 と同じ保存 Case A Target を使用し、hash/来歴を確認。パラメータ順 [ε_l, ε_r, p_s, f0_l, f0_r] = [4.1e7, 3.5e7, 3.4e6, 3e5, 49000]（保存設定で照合し、相違があれば実行前に報告）。\n- Case A: α_r=β_r=0、ε_r=3.5e7、f0_r=49000固定。0.20s/50kHz/10000sample、native dt=1e-7、x0=.02cm/D=.01、各生成の初期状態・遅延履歴0、従来フィルタ・音響誤差実装を維持。各 step の0.20s内は全制御一定。前stepの振動状態や波形履歴は引き継がない。\n- J = 0.75 E_spec + 0.25 E_env（係数和1、2倍補正なし）。共通評価 E_total = E_spec + E_env。既存の持続発声proxy・数値失敗判定を維持。f0は開閉外力係数でHzではない。\n- 正解制御値は学習、初期化、報酬、行動補正に使用しない。評価・図の参照線にのみ使用。\n\n## 2. 行動・状態・episode\nθ_t=(ε_l,p_s,f0_l)。Actorの3出力 a_i∈[-1,1] を増減量に対応させる。\n- Δε_l = 625000 a_1\n- Δp_s = 37500 a_2\n- Δf0_l = 250000 a_3\n- θ_(t+1) = clip(θ_t + Δθ_t, 各条件の全体範囲)。\n- 境界で実際の増減量が小さくなることを許す。Replayは環境に実際に渡した増減量の正規化コマンド a を保存し、適用後の物理値・実増減量・clip有無を別途保存。絶対値をReplay行動に混入させない。\n- 観測6次元: 現在の3制御値（条件内で[-1,1]に正規化）、現在のE_spec、E_env、t/64。誤差の定義を変更しない。\n- 1episode=64行動。reset時、各探索範囲内で連続一様に初期制御値を生成し、初期音を1回生成して初期誤差を取得。以後は直前の適用値と誤差を引き継ぐ。64step後に終端（有限ホライズンの目的としてterminal、終端bootstrapなし）。途中の良好解発見で早期終了しない。数値失敗処理は既存仕様と整合させ、非有限の観測/報酬をReplayに入れない。既存の失敗扱いが逐次環境に適用できない場合は本計算前に明示し、勝手な救済を導入しない。\n- 初期値用RNGを学習RNGと分離。同じseedの4条件で共通の正規化一様乱数列を事前生成し、各範囲に写像する。A/Bの同一範囲では初期値完全一致。初期音計算・独立評価は学習step数に含めない。\n\n## 3. 比較条件\nε_l=[2.5e7,5e7]、p_s=[2.5e6,4e6]、3変数の最大増減量は全条件同一。\n\n| ID | f0_l範囲 | 報酬 |\n|---|---|---|\n| A1 | [49000,800000] | r_t = -J_(t+1) |\n| A2 | [49000,10000000] | r_t = -J_(t+1) |\n| B1 | [49000,800000] | r_t = J_t - J_(t+1) |\n| B2 | [49000,10000000] | r_t = J_t - J_(t+1) |\n\nAは従来の報酬をそのまま使用。Bは誤差の改善量（改善は正、悪化は負、変化なしは0）。γ=1でBの環境累積報酬は J_0−J_64（SACのエントロピー項は別）。報酬の追加ペナルティ、スケーリング、改善量クリップ、終端ボーナス、voicing bonusなし。\n制限範囲ではf0最大変化量が全幅の33.3%、広域では2.51%。絶対変化量統一を優先した設計であり、範囲と相対刻み・初期分布の影響を分離した比較ではない。\n\n## 4. 学習設定\n- SACのみ、Actor/Critic [128,128]、3optimizer LR 3e-4、auto_0.01 / target_entropy=-3、batch32、buffer50000、warmup16、gamma1、train_freq1、gradient_steps1、tau・target更新・CPU1threadは #26 と同一。warmup行動も増減量制限に従う。\n- seeds=0,1,2、4096学習行動/run、64episode/run、4条件×3seed=12run、49152学習音、768 reset初期音（全run正常終了時）。独立評価・事前試験・再生は別会計。学習更新の実効回数と設定を記録。予算は学習行動数で揃え、総native計算量・実行時間の差は明記。\n- 既存の #26 通常SAC制限域 A (Final E_total=.14745±.10074) / 広域 B (.44885±.00035) を参照。再学習しない。従来との差は絶対値→増減量に加え観測・episode構造も変わるので、変化量制限単独の因果効果とは主張しない。\n\n## 5. 独立方策評価\n- 0,512,...,4096の9 checkpoint。各条件の全体範囲の中点（3変数、正解値非使用）を固定初期値とし、deterministic Actorで64step rollout。初期音も生成。各checkpointで同じ初期値を使用し、学習器・Replay・学習/初期値RNGを変化させない。\n- Final = 4096終了時Actorの64step終端（best途中音への差し替えなし）。Selected = 同じ9 checkpointの終端J最小（同点先着）、posthoc=終端E_total最小。学習中最良候補、rollout途中最良候補、Actor終端を別集計。\n- 最終Actorについて、追加でε_l/p_sは中点、f0は各範囲の10%点・90%点の固定初期値から64step評価（中点と合わせ低/中/高）。広域条件は制限域中点からの共通物理初期値評価も追加し、範囲をまたぐ比較の補足とする。どの初期値もTargetを用いない。各初期値の終端誤差・最良途中誤差・発声・制御軌跡を報告。主結果は中点初期値のFinal。全初期値結果は別表。途中bestをFinalと混同しない。\n- 評価checkpoint間の補間で到達時刻を断定しない。平均±標本SD (ddof=1)、各seedの値、失敗runを保持。報酬A/Bの累積報酬を直接優劣比較せず E_total/J を共通使用。\n\n## 6. 成果物・図（MTG用を優先）\n新規保存先: Deeplearning/results/Phase1/CaseA/incremental_control/ （既存結果を上書きしない）。REPORT.md、PLAN.md、manifest/config、実装・再現手順、学習/評価全ログ、checkpoint、波形、集計CSV、会計、監査を保存しresults READMEに追記。\n優先図：\n1. 学習step vs 独立評価rollout終端 E_total（4条件、平均±SD＋各seed別図）。E_spec/E_env/Jは別図。既存絶対値SACの曲線と比較する場合は同じ縦軸、評価方法の違いを明記。\n2. Final Actorのepisode内 step 0–64 vs ε_l、p_s、f0_l（別軸、Target水平線はこの図に限り参照として可）、E_total/Jの推移。低/中/高初期値・全seedを保存し、代表例は事前固定seed1・中点。\n3. Target/Final生成音のスペクトログラム、必要に応じ波形。既存と同じSTFT・共通色/振幅軸。\n4. Finalの共通誤差・持続発声と初期値別比較は表で十分。棒グラフを作る場合は通常の平均±SD（積み上げや過度な横ずらしは不要）。\n描画は既存のSciencePlots science/ieee/no-latex、STIXGeneral、mathtext、軸46pt/tick30/legend29、線幅4、上部タイトル・グリッドなし、条件色を統一、平滑化なし。step0を含む実測点のみ。図と数表の対応を確認。\n\n## 7. 実装前・実行後のチェック\n- [ ] 保存Target、物理/音響コード、#26 実効設定を照合。既存ファイルhash保護。\n- [ ] 軽量synthetic test：action ±1/0、全3変数の変化上限、clip、直前値の引継ぎ、resetの再現性、64step終端/Replay、報酬A/B、Bの累積和 J0−J64 を検証。\n- [ ] native smoke test：oracle一致は監査のみ（学習に使用しない）、有限誤差、各step独立リセット、初期音と学習音の会計、評価が学習状態/RNGを変えないことを確認。\n- [ ] 12run実行・失敗記録。設定の事後変更/追加救済/早期終了なし。\n- [ ] checkpointとrolloutの独立再生を確認し、図・CSV・REPORT・実行時間を保存。既存結果を保護。\n- [ ] 広域での持続発声領域への移動、発見と方策獲得・終端保持、A/Bの差を考察。3seed/単一Target/4096stepの予備検証として扱い、無音と非持続を区別する。改善しなくてもそのまま報告。\n\n参照: #23, #26、[Issue26 report](https://github.com/tatsukawa0353/Birdsong_tatsukawa/blob/main_deeplearning/Deeplearning/results/Phase1/CaseA/exploration_strategy/REPORT.md)。作業ブランチ main_deeplearning。",
+    "state": "open",
+    "user": {
+      "login": "tatsukawa0353",
+      "name": "tatsukawa0353",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/206506517?v=4",
+      "id": 206506517
+    },
+    "assignees": null,
+    "labels": null,
+    "milestone": null,
+    "state_reason": null,
+    "comments": 0,
+    "created_at": "2026-12-01T12:55:54Z",
+    "updated_at": "2026-12-01T12:55:54Z",
+    "closed_at": null,
+    "display_url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/29",
+    "display_title": "[RL/Phase 1] Case A・3D逐次増減量制御：制限/広域 × 絶対誤差/改善量報酬（SAC128・12run）"
+  }
+}

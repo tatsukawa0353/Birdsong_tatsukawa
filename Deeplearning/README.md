@@ -223,3 +223,5 @@ Deeplearning/.venv/bin/python -m Deeplearning.phase2 --target Deeplearning/sampl
 API の参照: [Gymnasium Env](https://gymnasium.farama.org/api/env/)、[SB3 custom environments](https://stable-baselines3.readthedocs.io/en/master/guide/custom_env.html)、[SB3 examples](https://stable-baselines3.readthedocs.io/en/master/guide/examples.html)。
 
 旧Phase1は正本内の [history](results/Phase1/CaseA/parameter_dimension/history/README.md) に必要な歴史情報を集約した。旧監査のprotected_beforeは当時の記録で、現行の保存検証はIssue17の新監査に切り替える。Phase0の保存済み監査ログは改変しない。
+
+Issue #29の[Case A・3D逐次増減量制御](results/Phase1/CaseA/incremental_control/REPORT.md)は、直前値への3変数の増減量を64step適用するSAC128の12run比較。49,152学習音・768初期音、108中点評価・30補足初期値評価と独立再生を完了。Final/Selected/posthoc、学習候補/rollout途中best、初期値依存を区別し、旧絶対値制御のFinal参照平均を改善しなかった結果を保存した。

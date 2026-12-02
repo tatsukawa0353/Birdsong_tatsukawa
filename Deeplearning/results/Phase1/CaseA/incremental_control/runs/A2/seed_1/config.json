@@ -1,0 +1,159 @@
+{
+  "condition": "A2",
+  "seed": 1,
+  "smoke": false,
+  "budget": 4096,
+  "settings": {
+    "experiment_id": "issue29_incremental_v1_20261201",
+    "steps": 4096,
+    "horizon": 64,
+    "eval_every": 512,
+    "net_arch": [
+      128,
+      128
+    ],
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "batch_size": 32,
+    "buffer_size": 50000,
+    "learning_starts": 16,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "tau": 0.005,
+    "target_update_interval": 1,
+    "ent_coef": "auto_0.01",
+    "target_entropy": -3.0,
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "effective_hyperparameters": {
+    "policy": "SACPolicy",
+    "net_arch": [
+      128,
+      128
+    ],
+    "activation_fn": "ReLU",
+    "device": "cpu",
+    "seed": 1,
+    "torch_threads": 1,
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "batch_size": 32,
+    "buffer_size": 50000,
+    "learning_starts": 16,
+    "gradient_steps": 1,
+    "tau": 0.005,
+    "n_steps": 1,
+    "ent_coef": "auto_0.01",
+    "target_update_interval": 1,
+    "target_entropy": -3.0,
+    "use_sde": false,
+    "sde_sample_freq": -1,
+    "train_freq": {
+      "frequency": 1,
+      "unit": "step"
+    },
+    "initial_entropy_coefficient": 0.009999999776482582,
+    "optimizer_param_groups": {
+      "actor": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null
+        }
+      ],
+      "critic": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null
+        }
+      ]
+    }
+  },
+  "network": {
+    "actor_hidden": [
+      [
+        6,
+        128
+      ],
+      [
+        128,
+        128
+      ]
+    ],
+    "critic": [
+      [
+        [
+          9,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          1
+        ]
+      ],
+      [
+        [
+          9,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          1
+        ]
+      ]
+    ],
+    "actor_parameters": 18182,
+    "critic_parameters": 35842
+  },
+  "initial_sequence_sha256": "e88e688a9f6d2ac269d870813fe4c40e527233e22d50fddd472b09d3dece031a",
+  "source_sha256": {
+    "issue29_data.py": "d9cdbc5c9711f4d384d5a918b2c8886dec2275c1bbe35094a77d35047c769fc7",
+    "issue29_env.py": "dea1f92b6ba36e2a87d82c863e8d46ecad774428270170146e44f03186d8bd12",
+    "issue29_agent.py": "fc26ee3127e6016221ff9c7c5d7b672e9628981de34d2d74ffe2d3dad1199109",
+    "issue29_training.py": "609c19220543d0399d88193a339c9979c3a2a77df3d00aad585e15ce0abd7aa8",
+    "issue29_prepare.py": "8b070d0d1db3e799d6bba31e61a2ba8a4fa162130220916897e5d865ce000fe3",
+    "tests/test_issue29.py": "6209c31d61f919618e429b09a51607e4c744a16b2426aac84ef4d7dd880cb669",
+    "model.py": "478e9a34dfe5ff5cbb1d07212f5f1f8342f09303667c695fbd40531fca9614ef",
+    "native/model.cpp": "0a7688ed58d0a3f487585347f8972586af156e16b794f77da2deab36513075b5",
+    "model_env.py": "5b2457e9b4d179bdd9d0cb8ceac9a0ec6d6c6c95060cfd26ce59ee0621650636",
+    "acoustics.py": "bc330d6229cbdb523728bc5cc1291d59abda76c24ce596402de270230c1d7bf5",
+    "constant020_env.py": "bfee6852ef2c5c6e142eab768beafe835ae1f7fa5c8afe7541346fea012337e6",
+    "issue14.py": "fee86681561d455332c2af095433e2354e5b0658c9d1bf05850232a23e099235",
+    "issue25_agent.py": "47144253bcc93a94f738183e6e7be3ed6faf0853e156bb943b2f2bd2c726ce21",
+    "issue24_agent.py": "44873b0433351ace76971bec8609ae912b9fd201b11748cb3867c0fe615a1399",
+    "issue27_native.py": "6f3d7927398e1ca7f81fe26e154bbf62f81a24f3d750f5c8c595f5997d320fda",
+    "issue27_data.py": "cc33ceb173cfb28772c1f71cb9ef0756b3434903cc136d312fe4f3bf0f3ef488",
+    "issue27_probe.cpp": "1765ad7f7b7277b1be9666bbd060f0ebb5aaf0abc879e62b7584fb89e6fecc68",
+    "result_paths.py": "9c6580392feb4a8c58df8860b719c522d89f73911139d71588a483f11c719fc7"
+  }
+}
