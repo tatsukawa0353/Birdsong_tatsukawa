@@ -1,0 +1,76 @@
+{
+  "status": "failed",
+  "target": "T2",
+  "seed": 0,
+  "failure": {
+    "type": "ValueError",
+    "message": "need at least one array to concatenate",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/issue30_training.py\", line 131, in run_one\n    agent.learn(total_timesteps=budget,callback=Evaluation());check_replay()\n  File \"/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/.venv-rl/lib/python3.10/site-packages/stable_baselines3/sac/sac.py\", line 313, in learn\n    return super().learn(\n  File \"/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/.venv-rl/lib/python3.10/site-packages/stable_baselines3/common/off_policy_algorithm.py\", line 335, in learn\n    rollout = self.collect_rollouts(\n  File \"/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/.venv-rl/lib/python3.10/site-packages/stable_baselines3/common/off_policy_algorithm.py\", line 576, in collect_rollouts\n    if not callback.on_step():\n  File \"/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/.venv-rl/lib/python3.10/site-packages/stable_baselines3/common/callbacks.py\", line 115, in on_step\n    return self._on_step()\n  File \"/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/issue30_training.py\", line 121, in _on_step\n    best['training_best']=dict(trace[-1]);snapshots['training_best']=dict(audio=np.concatenate(train.audio).copy(),\nValueError: need at least one array to concatenate\n"
+  },
+  "source_sha256": {
+    "issue30_data.py": "1b9bf5791f9a60cc699fe9c328934fcc02d6035350b38b804141376a704d812f",
+    "issue30_env.py": "5af0a904a666bf49f8c62b0967ab8601c14174a9084759047a0069c8ed02aa41",
+    "issue30_training.py": "39976a08c4b60c9b66955e241b551ce0213c045de4c1549b00db1c337be24080",
+    "issue30_prepare.py": "fbb5356aa3af36dc532cfdb49a2022eff4bbc09e6c61e69f984fb591ab63e7b1",
+    "tests/test_issue30.py": "f76a36654868048f2c1911e4b923b1a33f7f6326c18746d45b4853cdd54ef627",
+    "issue22_data.py": "56b7e9cd1f8a0bf21c700cf31f6eeaa9100eb06187333483e6749be3deb8ab6e",
+    "issue21_training.py": "8503ca9b626704e577f67abc505b14a90889879c843751c74fe37f6121e2b921",
+    "issue19_data.py": "feb0edf1b0f425480791eb29289b035122a82886545de682c13136c1a4945668",
+    "issue18_domain_env.py": "978ff51f264af952c91942ada0a0b24b4d2a9a15a52a43ff8955b28744870042",
+    "constant020_env.py": "bfee6852ef2c5c6e142eab768beafe835ae1f7fa5c8afe7541346fea012337e6",
+    "model.py": "478e9a34dfe5ff5cbb1d07212f5f1f8342f09303667c695fbd40531fca9614ef",
+    "model_env.py": "5b2457e9b4d179bdd9d0cb8ceac9a0ec6d6c6c95060cfd26ce59ee0621650636",
+    "native/model.cpp": "0a7688ed58d0a3f487585347f8972586af156e16b794f77da2deab36513075b5",
+    "acoustics.py": "bc330d6229cbdb523728bc5cc1291d59abda76c24ce596402de270230c1d7bf5",
+    "issue14.py": "fee86681561d455332c2af095433e2354e5b0658c9d1bf05850232a23e099235",
+    "result_paths.py": "9c6580392feb4a8c58df8860b719c522d89f73911139d71588a483f11c719fc7"
+  },
+  "smoke": true,
+  "training": {
+    "episodes": 1,
+    "decision_steps": 1,
+    "native_blocks_attempted": 20,
+    "native_blocks_completed": 20,
+    "native_steps_attempted": 2000000,
+    "native_steps_completed": 2000000,
+    "integrated_s_attempted": 0.2,
+    "integrated_s_completed": 0.2,
+    "generated_audio_s": 0.2,
+    "failures": 0,
+    "silent_episodes": 0,
+    "nonvoiced_episodes": 0,
+    "wall_s": 1.6039350039791316
+  },
+  "evaluation": {
+    "episodes": 1,
+    "decision_steps": 1,
+    "native_blocks_attempted": 20,
+    "native_blocks_completed": 20,
+    "native_steps_attempted": 2000000,
+    "native_steps_completed": 2000000,
+    "integrated_s_attempted": 0.2,
+    "integrated_s_completed": 0.2,
+    "generated_audio_s": 0.2,
+    "failures": 0,
+    "silent_episodes": 0,
+    "nonvoiced_episodes": 1,
+    "wall_s": 0.27137795207090676
+  },
+  "independent_policy_evaluations": 1,
+  "optimizer_steps": {
+    "actor": 0,
+    "critic": 0,
+    "entropy": 0
+  },
+  "replay_checks": 0,
+  "elapsed_s": 1.6039527039974928,
+  "process_cpu_s": 1.5719365480000005,
+  "artifact_sha256": {
+    "config.json": "29fe8dd9c6edfcf9729f481b79ef3146f76ba44b9bee161424b78aa6e0ddcf9c",
+    "selected.pt": "1f9b332e8fecdb214a7e68524f66ef695070ef03db89dae6c494aa941558aefe",
+    "posthoc.pt": "9f324122031df52f95adee40fcaa3635f305ee974ff1f2496eaab2f219363a5a",
+    "failure.json": "05ada488eed282726a3088ce66920293572f4510ec5adbd0cc08c816da31dac3",
+    "curve.json.gz": "b3eda42f739dbe7694840d344b98ebebfa5e6274913d75099292b94281c65fbf",
+    "training_trace.json.gz": "20b9671c5c890baf118f3eef6fbb84eee710c8698bbc9482bb00de1014d5b579"
+  }
+}

@@ -30,3 +30,7 @@
 2026-11-30 Issue #28：[正式新T3 C3・3D/4D比較](Phase1/CaseB/new_T3_C3_3d4d/REPORT.md)。Issue #28でC3を正式採用し、SAC/TD3/PPO×3seed×3D/4Dの18run・73,728学習音を完了。594独立評価・72詳細再生を監査し、SACの4Dで音響誤差が低下した一方、左右振動状態・制御同定との違いを確認した。旧Target・学習成果・探索域は保持した。
 
 2026-12-01 Issue #29：[Case A・逐次増減量制御](Phase1/CaseA/incremental_control/REPORT.md)。制限/広域×絶対誤差/改善量報酬の12run・49,152学習音を完了。108中点評価と30補足初期値rolloutの独立再生を確認。全条件で旧絶対値SACの対応するFinal参照平均を改善せず、発見とActor終端保持の差を記録した。
+
+2026-12-04：[Case A・SAC128×128・λ=0.75のFinal全seed比較](Phase1/CaseA/reward_weights/sac128/figures/lambda_0p75_final_4096_20261204/comparison_target_seed0_seed1_seed2.png)。保存済み4096stepの`final.npz`からTarget・Seed 0・1・2を横並び表示し、[同じ保存先](Phase1/CaseA/reward_weights/sac128/figures/lambda_0p75_final_4096_20261204/)に個別PNG4枚も保存。既存`audio_final.png`と同じ表示STFT・Target全帯域最大PSD基準・magma/−70～10dB・0～10kHz・0.012288～0.184320秒を維持し、共通研究書式を使用した。[入力hash・描画条件](Phase1/CaseA/reward_weights/sac128/figures/lambda_0p75_final_4096_20261204/render_metadata.json)、[描画コード](../casea_sac128_final_spectrograms.py)を保持。再描画はリポジトリ親から`Deeplearning/.venv-rl/bin/python -m Deeplearning.casea_sac128_final_spectrograms --output /tmp/casea-sac128-final-new`（未使用の出力先を指定）。追加学習・物理計算0、既存成果物のhash・リンク先を照合した。
+
+2026-12-16 Issue #30：[Case A・前期SE MAP指定8音の単一音学習](Phase1/CaseA/map_8targets/REPORT.md)。SAC128×128・λ=.75を固定し、8Target×3seedの24run・98,304学習音・792独立評価を完了。96音の保存モデル/制御再生が完全一致。Final平均E_totalはT7が0.06046±0.00242、T1が0.49812±0.00047（T1は持続0/3）で、FinalとSelected/学習bestの差を記録。旧f0=49000の元MAP・音声は未取得のため8点散布図で評価し、GCRL等の追加学習は未実施。モデル・Target/WAV・履歴・比較図・再現監査を同保存先に保持した。

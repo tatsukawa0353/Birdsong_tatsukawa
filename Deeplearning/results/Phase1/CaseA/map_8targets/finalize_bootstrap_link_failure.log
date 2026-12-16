@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/issue30_report.py", line 249, in <module>
+    p=argparse.ArgumentParser();p.add_argument('stage',choices=('report','audit','finalize'));globals()[p.parse_args().stage]()
+  File "/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/issue30_report.py", line 236, in finalize
+    protection();accounting();report();audit(save=True)
+  File "/home/tatsukawa/work/Birdsong_tatsukawa/Deeplearning/issue30_report.py", line 225, in audit
+    assert not bad,bad
+AssertionError: [['REPORT.md', 'audit.json']]

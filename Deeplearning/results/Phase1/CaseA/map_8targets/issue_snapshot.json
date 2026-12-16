@@ -1,0 +1,28 @@
+{
+  "retrieved_date": "2026-12-16",
+  "issue": {
+    "id": 7030620621,
+    "url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/30",
+    "title": "[RL/Phase 1] Case A・前期SE MAPの8音を単一音学習で基礎検証（SAC128・λ=0.75・24run）",
+    "issue_number": 30,
+    "body": "## 目的・背景\n\n12/4のMTG補足資料（スライド62）と先生からのコメントを踏まえ，**Case A（分岐なし）の前期SE MAPから選定した8種類の人工音について，現行の単一音学習でどの程度再現できるかを基礎検証する**．これまでのSAC128・λ=0.75の条件選定は主に1種類のTargetに基づいているため，他の音にも通用するかを確認する．今後の目標条件付き強化学習（GCRL）との比較基準とする．\n\n今回の変更因子はTargetのみ．GCRL，転移学習，隠れ層の深さ・報酬・探索範囲等の追加比較は別Issueとし，今回は実施しない．\n\n関連：[研究管理・12/7ロードマップ](https://app.notion.com/p/2c46906b3ff080b0be2df79494f5efd9)，[Issue #22](https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/22)，[Issue #23](https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/23)，[Issue #22の保存成果](https://github.com/tatsukawa0353/Birdsong_tatsukawa/tree/main_deeplearning/Deeplearning/results/Phase1/CaseA/reward_weights/sac128)．\n\n## 1. Target生成（前期MAPの指定8点）\n\n| ID | epsilon_l | p_s | f0_l |\n| --- | ---: | ---: | ---: |\n| T1 | 26e6 | 2.6e6 | 49000 |\n| T2 | 28e6 | 3.2e6 | 49000 |\n| T3 | 34e6 | 3.2e6 | 49000 |\n| T4 | 39e6 | 4.0e6 | 49000 |\n| T5 | 40e6 | 3.6e6 | 49000 |\n| T6 | 41e6 | 3.4e6 | 49000 |\n| T7 | 47e6 | 3.3e6 | 49000 |\n| T8 | 48e6 | 3.0e6 | 49000 |\n\n- **Target生成時のf0_l（資料のf_e）は全8音で4.9×10^4固定**．旧Target（f0_l=3e5）とは異なる．T6も旧Targetの再利用ではない．p_sはモデル内の圧力相当量でありPaではない．Case Bの同名Targetとも別物．\n- 現行のCase A物理モデル・音声生成条件で0.20秒のTargetを各点から生成する．前期MAPの元の計算条件・音声長・解析区間・音響指標の定義を確認し，異なる場合は記録する．旧MAPデータを改変しない．\n- 学習前に8音の正解制御値，波形/hash，スペクトログラム，音響特性，数値異常・末尾の発声を確認．正解制御を現行環境で再生して自己比較誤差が数値許容範囲内で0になることを検証する．T4のp_s上限，および全8音のf0_l下限を含め，正規化行動と物理値の往復変換・境界を確認．正解制御は評価・診断のみで使用し，Agent観測，探索の初期値，Replay Bufferへの教師データ投入には使わない．\n- 前期の音響構造との明らかな相違，無音・非有限値，報酬計算不能などがあれば原因を記録し，本計算前に報告する．独断でTargetを差し替えたり，範囲を変えたりしない．\n\n## 2. 学習条件（Issue #22のλ=.75を基準に固定）\n\n| 項目 | 条件 |\n| --- | --- |\n| モデル | Case A：alpha_r=beta_r=0；epsilon_r=3.5e7，f0_r=49000固定；x0=.02 cm，D=.01 |\n| 制御 | 一定3D絶対値制御（epsilon_l, p_s, f0_l）；1 episode=1 action |\n| epsilon_l | [2.5e7, 5.0e7] |\n| p_s | [2.5e6, 4.0e6] |\n| f0_l | [49000, 800000] |\n| 手法 | SAC，MlpPolicy，Actor/Criticともnet_arch=[128,128] |\n| 学習率等 | lr=3e-4，batch=32，gamma=1，buffer=50000，warmup=16，train_freq=1，gradient_steps=1，ent_coef=auto_0.01；その他も基準実験の実効設定を継承 |\n| 音生成 | 0.20 s，50 kHz，native dt=1e-7 s，初期状態・遅延履歴0，従来のフィルタ・ダウンサンプリング |\n| 報酬 | J=0.75 E_spec+0.25 E_env，r=-J |\n| 共通評価 | E_total=E_spec+E_env |\n| 予算 | 各4096学習試行，seed 0/1/2 |\n| 独立評価 | 0,128,...,4096の33点，決定論的方策 |\n\n**8 Target×3 seed＝24 run（98,304学習試行，独立評価792音）**．Target・seedごとにネットワーク，optimizer，Replay Buffer，環境を独立初期化する．学習時はf0_lも未知の連続値として探索し，49000に固定しない．GCRL用の目標入力は追加しない．\n\n- #22/#23の保存設定・実行コードを確認して基準と一致させる．後続の学習率変更・局所探索・逐次増減量制御（#24〜#26,#29等）は混用しない．差分を監査し，必要な実装変更はTarget設定・保存・評価処理に限る．\n- まず短いスモークテストでTarget切替・報酬・保存を確認（本計算に混入させない）し，24 runを実施する．計算負荷と実行環境に応じて並列化するが，実験条件は変更しない．再開時は完了済みrunを重複実行しない．失敗・未完了も明記し，都合のよいseedの選別や事後的な追加調整を行わない．\n\n## 3. 評価・前期MAPとの接続\n\n- 主評価：各TargetのFinal（4096試行後の決定論的方策）のE_total，E_spec，E_env，3seedの個別値・平均±標本SD，持続発声の有無（従来の末尾20 ms標準偏差/Target peak>0.05かつ数値異常なしというproxy）．Targetごとの正規化基準を明記し，異なる音の誤差尺度の比較には注意する．\n- Selected（33独立評価で最小J）とFinalを区別し，採用step・波形・制御値を保存．posthoc min E_totalや学習中の最良候補は診断用であり，Finalと置き換えない．\n- 学習曲線：各Targetの独立評価E_totalと必要な成分別誤差，平均±標本SD．暫定の到達基準E_total<=0.10（聴覚的同一性を保証しない）への初到達stepを未到達と区別して報告．\n- 音響・物理比較：Targetと各seedのFinal/Selectedのスペクトログラム，共通表示条件のRMS包絡，epsilon_l・p_s・f0_lと正解との差（境界解も記録）．音が近くても物理値が一致しない可能性を考慮する．\n- **前期との比較：基本周波数，SE，HNR，SCI等について，既存の定義・実装が利用できるものはTarget/生成音を同一条件で算出し差分を比較する**．前期の解析区間や周波数帯，正規化方法等を確認する．定義が確認できない指標や基本周波数が判定できない音は無理に値を埋めず，未評価理由を明記する．報酬には追加しない．\n- 前期のSEのepsilon–p_s MAP（f0_l=49000）上に指定8点のFinal平均E_total等を重ね，学習しやすい/難しい点を可視化．元のMAPが利用できなければまず8点の散布図とし，元MAPや全域の値を捏造・補間しない．SE・基本周波数等と誤差の関係も探索的に図示する．8点のみで領域全体の再現難易度を断定しない．\n- 将来のGCRLで比較できるようTarget定義，音響特徴量，学習結果を共通IDで管理する．現段階でGCRLの目標表現・組合せ・追加学習は実装しない．\n\n## 4. 成果物・完了条件\n\n保存先案：`Deeplearning/results/Phase1/CaseA/map_8targets/`（既存の成果索引・保存規則に従い重複があれば同目的の専用場所を利用）．ブランチ `main_deeplearning`．既存成果を上書き・削除しない．\n\n- [ ] 既存実験との重複・基準設定・前期MAPの来歴を確認，8音の生成と自己再生検証を完了\n- [ ] スモークテスト後，24 runを各4096試行で実行し，完了/失敗を明記\n- [ ] Target・seed別の実効設定，hash，実行コード/バージョン，計算量・実時間，評価履歴，Final/Selectedのモデル・波形・行動・誤差を保存し再生検証\n- [ ] 8音の学習曲線，誤差・制御値・持続発声の集約表，Target/生成音のスペクトログラム比較，音響指標とMAP上の評価結果を整理\n- [ ] 図は既存 `Deeplearning/plot_style.py` を使用し，誤差曲線の平均±薄い標本SD帯，平滑化・間引きなし，共通軸・表示基準．不要図を大量生成しない\n- [ ] REPORT.mdと結果索引を更新し，どの音が再現しやすい/しにくいか，未解決点と次のGCRLの組合せ候補，隠れ層・報酬関数の追加検証候補を記述\n\n**本Issueは基礎検証の実験計画であり，学習結果は未取得．現行条件が全音に最適であることは前提にしない．**",
+    "state": "open",
+    "user": {
+      "login": "tatsukawa0353",
+      "name": "tatsukawa0353",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/206506517?v=4",
+      "id": 206506517
+    },
+    "assignees": null,
+    "labels": null,
+    "milestone": null,
+    "state_reason": null,
+    "comments": 0,
+    "created_at": "2026-12-15T15:43:58Z",
+    "updated_at": "2026-12-15T15:43:58Z",
+    "closed_at": null,
+    "display_url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/30",
+    "display_title": "[RL/Phase 1] Case A・前期SE MAPの8音を単一音学習で基礎検証（SAC128・λ=0.75・24run）"
+  }
+}

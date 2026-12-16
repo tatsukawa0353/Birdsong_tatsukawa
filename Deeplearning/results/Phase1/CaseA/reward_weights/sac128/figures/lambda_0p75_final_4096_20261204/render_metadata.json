@@ -1,0 +1,1082 @@
+{
+  "created_at": "2026-12-04T17:52:14.974315+09:00",
+  "settings": {
+    "case": "A",
+    "method": "SAC",
+    "net_arch": [
+      128,
+      128
+    ],
+    "spectral_weight": 0.75,
+    "role": "final",
+    "training_steps": 4096,
+    "panel_order": [
+      "Target",
+      "Seed 0",
+      "Seed 1",
+      "Seed 2"
+    ],
+    "source_audio_rate_hz": 50000,
+    "source_duration_s": 0.2,
+    "display_stft": {
+      "rate_hz": 10000000,
+      "window": "blackmanharris",
+      "nperseg": 245760,
+      "noverlap": 184320,
+      "detrend": "constant",
+      "scaling": "density",
+      "mode": "psd",
+      "complete_windows_only": true,
+      "resampling": "acoustics.resample (resample_poly)"
+    },
+    "target_reference_psd": 1522185576.0445347,
+    "reference_definition": "Target maximum full-band display PSD",
+    "db_definition": "10*log10(max(PSD / target_reference_psd, 1e-12))",
+    "db_limits": [
+      -70.0,
+      10.0
+    ],
+    "cmap": "magma",
+    "shading": "gouraud",
+    "frequency_limits_hz": [
+      0,
+      10000
+    ],
+    "time_limits_s": [
+      0.012288,
+      0.18432
+    ],
+    "style": "Deeplearning.plot_style.context",
+    "axis_label_pt": 46,
+    "tick_pt": 30,
+    "colorbar_label_pt": 46,
+    "colorbar_tick_pt": 30,
+    "colorbar_label_pad_pt": 28,
+    "panel_label_pt": 30,
+    "font_serif": "STIXGeneral",
+    "mathtext_fontset": "cm",
+    "dpi": 120,
+    "comparison_inches": [
+      44,
+      11
+    ],
+    "individual_inches": [
+      14,
+      11
+    ],
+    "individual_normalization": false,
+    "training_steps_executed": 0,
+    "physics_calls": 0
+  },
+  "inputs": [
+    {
+      "label": "Target",
+      "path": "results/Phase1/CaseA/domain_diagnostics/diagnostics/target.npz",
+      "bytes": 78378,
+      "sha256": "39c30d9010087d191005489bcf34f237193bad9f33cd4d4fe662fc6914814701",
+      "resolved_path": "results/Phase1/CaseA/parameter_dimension/diagnostics/target.npz",
+      "symlink": "../../parameter_dimension/diagnostics/target.npz"
+    },
+    {
+      "label": "Seed 0",
+      "role": "final",
+      "training_steps": 4096,
+      "config": {
+        "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/config.json",
+        "bytes": 5822,
+        "sha256": "ca7220e4f3637bca325b95d63dad4fd7401c07ff32f8b07a0eb977ef443a6100",
+        "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/config.json",
+        "symlink": null
+      },
+      "summary": {
+        "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/summary.json",
+        "bytes": 23267,
+        "sha256": "6fccc9bd2abc52dcaa9313c7a123c14bfa4898a005baa583d0d72424ba6c8762",
+        "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/summary.json",
+        "symlink": null
+      },
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/final.npz",
+      "bytes": 78637,
+      "sha256": "ff8cf679763e995dd58889f9b891043a8aff0e00560d0458cfb9faf30bc1a78d",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_0/final.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_0/final.npz"
+    },
+    {
+      "label": "Seed 1",
+      "role": "final",
+      "training_steps": 4096,
+      "config": {
+        "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/config.json",
+        "bytes": 5822,
+        "sha256": "12bf3c10cf3baa0992e74362b5d2f88244280a9f5aae937ac28a2293515ed92f",
+        "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/config.json",
+        "symlink": null
+      },
+      "summary": {
+        "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/summary.json",
+        "bytes": 23283,
+        "sha256": "e1aa3c0a5c8420da51a816edbfb3491c2c825fd6095c7b9b3d208df92966a600",
+        "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/summary.json",
+        "symlink": null
+      },
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/final.npz",
+      "bytes": 78520,
+      "sha256": "a5545fbbcfa07f2bbbd1dd72c9fcea8743361c500d1f938bcc283afe8fd56d0f",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_1/final.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_1/final.npz"
+    },
+    {
+      "label": "Seed 2",
+      "role": "final",
+      "training_steps": 4096,
+      "config": {
+        "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/config.json",
+        "bytes": 5822,
+        "sha256": "2f6517aff6ff5be78c9da0e054d20da9334f206879691d0b0254ffadff648b29",
+        "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/config.json",
+        "symlink": null
+      },
+      "summary": {
+        "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/summary.json",
+        "bytes": 23301,
+        "sha256": "9003af38c79fa3a69b7cc566bb274ddba831ebf804dcf8f4437ecbd474fb8df3",
+        "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/summary.json",
+        "symlink": null
+      },
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/final.npz",
+      "bytes": 78457,
+      "sha256": "7eeea9890bbc6f0d768b1b483a9df213b20c85107d4c23523ebdf867b942e721",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_2/final.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_2/final.npz"
+    }
+  ],
+  "original_figure": {
+    "path": "results/Phase1/CaseA/reward_weights/sac128/figures/audio_final.png",
+    "bytes": 754276,
+    "sha256": "5b95c829a8ea4a3543598be340954adbd774cdbc0ec9165c008827a82f36f2be",
+    "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/audio_final.png",
+    "symlink": null
+  },
+  "original_figure_metadata": {
+    "path": "results/Phase1/CaseA/reward_weights/sac128/figure_sources.json",
+    "bytes": 3265,
+    "sha256": "42a43319038e7152168e90696c43ee734f48b55fbe124daa16db45eb7b81768b",
+    "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figure_sources.json",
+    "symlink": null
+  },
+  "source_code": [
+    {
+      "path": "casea_sac128_final_spectrograms.py",
+      "bytes": 9160,
+      "sha256": "2b1116e81160f2d8de28cf653577e09a0d8dd1bf91bd750e499734d7c7e8e383",
+      "resolved_path": "casea_sac128_final_spectrograms.py",
+      "symlink": null
+    },
+    {
+      "path": "acoustic_views.py",
+      "bytes": 6112,
+      "sha256": "ded7bbafd2fbf4556b2148df400a1a2544e2a45ec03702421d22025719d8bb64",
+      "resolved_path": "acoustic_views.py",
+      "symlink": null
+    },
+    {
+      "path": "acoustics.py",
+      "bytes": 5142,
+      "sha256": "bc330d6229cbdb523728bc5cc1291d59abda76c24ce596402de270230c1d7bf5",
+      "resolved_path": "acoustics.py",
+      "symlink": null
+    },
+    {
+      "path": "plotting.py",
+      "bytes": 13829,
+      "sha256": "6acc645bee2ed7d271fdda8aed4b371763fcbbe933f963ba07813e0a8f4141ed",
+      "resolved_path": "plotting.py",
+      "symlink": null
+    },
+    {
+      "path": "plot_style.py",
+      "bytes": 1655,
+      "sha256": "561c898d745f9430932874bb07a3a63a841f6a601b9cfc3eac51d927b34443e9",
+      "resolved_path": "plot_style.py",
+      "symlink": null
+    },
+    {
+      "path": "result_paths.py",
+      "bytes": 3095,
+      "sha256": "9c6580392feb4a8c58df8860b719c522d89f73911139d71588a483f11c719fc7",
+      "resolved_path": "result_paths.py",
+      "symlink": null
+    },
+    {
+      "path": "issue22_figures.py",
+      "bytes": 11740,
+      "sha256": "2b813f28dfcf4a43f79963f7f249a8a7c22f9a67d0b0ef3613613cb79c878d6d",
+      "resolved_path": "issue22_figures.py",
+      "symlink": null
+    }
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.8",
+    "SciencePlots": "2.2.2"
+  },
+  "images": [
+    {
+      "path": "comparison_target_seed0_seed1_seed2.png",
+      "sha256": "8891b3eec6dbfdcfe4fc9acbeb641f6220449e6e581866dd05c0c99e22b6adf4",
+      "bytes": 808285,
+      "panels": [
+        "Target",
+        "Seed 0",
+        "Seed 1",
+        "Seed 2"
+      ]
+    },
+    {
+      "path": "target.png",
+      "sha256": "2832cfca1ad2231feaf8292afbd074780412c39c72f1ac9599f5ebe92ba4229d",
+      "bytes": 257845,
+      "panels": [
+        "Target"
+      ]
+    },
+    {
+      "path": "seed_0_final.png",
+      "sha256": "8de48e157ca39cec86ebf65cbbca1ece2d8224b6aad9a154a5faaad181822c30",
+      "bytes": 232051,
+      "panels": [
+        "Seed 0"
+      ]
+    },
+    {
+      "path": "seed_1_final.png",
+      "sha256": "19243a5f34b5c3004e931c0f1abcaf9853fb868fdf3838344d7e1c137f215dcd",
+      "bytes": 339019,
+      "panels": [
+        "Seed 1"
+      ]
+    },
+    {
+      "path": "seed_2_final.png",
+      "sha256": "78e576d13d403e20c4e2448b7e8b58419986b088b5dc5fe1e555ce000ff30f7a",
+      "bytes": 272092,
+      "panels": [
+        "Seed 2"
+      ]
+    }
+  ],
+  "display_statistics": {
+    "Target": {
+      "minimum_db": -120.0,
+      "maximum_db": 0.0,
+      "below_color_min_fraction": 0.491869918699187,
+      "above_color_max_fraction": 0.0
+    },
+    "Seed 0": {
+      "minimum_db": -120.0,
+      "maximum_db": -0.32085838425994184,
+      "below_color_min_fraction": 0.6491449397252593,
+      "above_color_max_fraction": 0.0
+    },
+    "Seed 1": {
+      "minimum_db": -120.0,
+      "maximum_db": -1.050996188145539,
+      "below_color_min_fraction": 0.41982057751612,
+      "above_color_max_fraction": 0.0
+    },
+    "Seed 2": {
+      "minimum_db": -120.0,
+      "maximum_db": 1.0201663107799048,
+      "below_color_min_fraction": 0.49032800672834315,
+      "above_color_max_fraction": 0.0
+    }
+  },
+  "protected_files": [
+    {
+      "path": "results/Phase1/CaseA/domain_diagnostics/diagnostics/target.npz",
+      "bytes": 78378,
+      "sha256": "39c30d9010087d191005489bcf34f237193bad9f33cd4d4fe662fc6914814701",
+      "resolved_path": "results/Phase1/CaseA/parameter_dimension/diagnostics/target.npz",
+      "symlink": "../../parameter_dimension/diagnostics/target.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/README.md",
+      "bytes": 1363,
+      "sha256": "cadda0f05fe896868cd06e30072453b710c8291de6f457327879a4d5708f227a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/README.md",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/REPORT.md",
+      "bytes": 18170,
+      "sha256": "1383e99a7797ded8c0c1b1c5174c10ab8f560cf84c67033cc251c3d81023809a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/REPORT.md",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/REPRODUCE.md",
+      "bytes": 2805,
+      "sha256": "119eee76da92d24d013b027e5487b179b7108411f2a5d516784894c1fd56736b",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/REPRODUCE.md",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/artifact_checksums.json",
+      "bytes": 12438,
+      "sha256": "9b9c68fdcb61f4b336d6a8b20a14161ad3fcd47f843929e2c573811d74a8a5f7",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/artifact_checksums.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/audit.json",
+      "bytes": 696,
+      "sha256": "b4c77087edeb416d7651f01a92f64f3d0286c4cfc6c727018c755925fd972f47",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/audit.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/comparison_aggregate.csv",
+      "bytes": 3961,
+      "sha256": "1d913d8c04b823c537de5dd2b8133193e2b9254985a0caa46ec7d8cf8d33da98",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/comparison_aggregate.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/comparison_per_seed.csv",
+      "bytes": 12676,
+      "sha256": "b9110d152ac110932ec1a2aa79ebca3c5087057714e24ab8b119666f937298d8",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/comparison_per_seed.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/critic_execution.json",
+      "bytes": 766,
+      "sha256": "3b36644cc7f5151e78caae5a2daee7fb9e8ba3300820bfd297638dd0b3cdebf4",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/critic_execution.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/critic_metrics.csv",
+      "bytes": 13106,
+      "sha256": "c20b559f4c8ddacb50a6142b773a86a19def98aec24e21d533303856207e9123",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/critic_metrics.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/critic_predictions.csv.gz",
+      "bytes": 631238,
+      "sha256": "671e19a124ea8954da5a1d8d548113b222fd6c0a49d916bc678e97c9bf555573",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/critic_predictions.csv.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/endpoint_replays.csv",
+      "bytes": 3362,
+      "sha256": "3538ea75b3910d3e33000100c5c340731100bdcb35b1d3b829d05fca63425584",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/endpoint_replays.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/endpoint_sources.json",
+      "bytes": 20321,
+      "sha256": "c469bed58d6beb131a092cf925bf5f4234b843da24239f9a8a27cb5c162ebe2a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/endpoint_sources.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/execution.json",
+      "bytes": 295,
+      "sha256": "a535f820f3a728c3910ab2b83b9f1c2c3a0fb70d7830a4d21e93f35ac7ece2bb",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/execution.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figure_sources.json",
+      "bytes": 3265,
+      "sha256": "42a43319038e7152168e90696c43ee734f48b55fbe124daa16db45eb7b81768b",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figure_sources.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/audio_final.png",
+      "bytes": 754276,
+      "sha256": "5b95c829a8ea4a3543598be340954adbd774cdbc0ec9165c008827a82f36f2be",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/audio_final.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/audio_selected.png",
+      "bytes": 669051,
+      "sha256": "0c0434bdac8f39d385576ca754e967acbc4efe1a9986db423bd5da3ba6f1ceef",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/audio_selected.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/critic_calibration.png",
+      "bytes": 285976,
+      "sha256": "003cc423b7ae1341818db4e1f261e72633d9ca53c6035ab450226153462c3577",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/critic_calibration.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/endpoints_and_stability.png",
+      "bytes": 98416,
+      "sha256": "2f3dc434c1cbf001ff4ccb826e1250c61fa5a91ea042dda5193fa61318e1adfa",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/endpoints_and_stability.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/evaluation_curves.png",
+      "bytes": 487599,
+      "sha256": "673aa2c28ebdb5effdae564163e73e8917d3d81835541cd77fbd35a1da056020",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/evaluation_curves.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/physical_controls.png",
+      "bytes": 79060,
+      "sha256": "e3b00ab478f74d6362b0b06516eb272ae4541691a51dab9d3f70b8b64b7715d6",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/physical_controls.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/policy_dynamics.png",
+      "bytes": 466557,
+      "sha256": "245f25d9aee3e11e8c84e7bc34ec1c5f48e9784dffdfae4ca28d61254e6fa5d2",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/policy_dynamics.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/figures/reward_temperature_scale.png",
+      "bytes": 164976,
+      "sha256": "ed11e47085b427cb8a4a14779bfa2bd68ac774ca236de90cfd9eb00e8456d4be",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/figures/reward_temperature_scale.png",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/integrity.json",
+      "bytes": 300,
+      "sha256": "7aa26284604a363a83a7087955834a332a398339ff15e3b24d71c232a0c22e55",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/integrity.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/legacy_policy_statistics.json",
+      "bytes": 5284,
+      "sha256": "ebc2295c2224a29fb405cfc0ecb390bf2c8f3e73239df3be0306cb3c0626394c",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/legacy_policy_statistics.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/listening_audio.json",
+      "bytes": 4343,
+      "sha256": "007581a150f4ca7edf44c397e9bf7830386e0c9d9c7b3517eb9be44e872e77c9",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/listening_audio.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/manifest.json",
+      "bytes": 5908,
+      "sha256": "d8468c8c6c2d91ec0288401c27ae2a01b28e27a1a914d294a96c800a3035dd58",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/manifest.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/new_listening_audio.zip",
+      "bytes": 670446,
+      "sha256": "a04b6b447efb50007150f3cd740b561380aeb1e2f4ccdec2129e992d6ff94f42",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/new_listening_audio.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/paired_differences.csv",
+      "bytes": 4855,
+      "sha256": "00c242fd40bd9eeddb9b5b9a4f5f995b740c2e1c0f8ceeb9747cdec635d3aa08",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/paired_differences.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/policy_dynamics.csv",
+      "bytes": 127701,
+      "sha256": "19140a2eebc3d3085412f2e7832bacb97a389ecd87a52fcecb4b26ffb10f8315",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/policy_dynamics.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/policy_evaluations.csv",
+      "bytes": 42599,
+      "sha256": "25d3ac5bb57a37e7c1f1ffc68f74ea7e002029a134a6e2efee1aae8d4044b404",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/policy_evaluations.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/preflight.json",
+      "bytes": 12679,
+      "sha256": "6104177fdbebafff66b4a33e5a051e1c7025186513b5e2f49fc4607666b41047",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/preflight.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/protected_before.csv",
+      "bytes": 856273,
+      "sha256": "952148a0d42761e851d16017dcbad9a99f9b27296eb7a42cdc28ea04f45eadb1",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/protected_before.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/report_execution.json",
+      "bytes": 161,
+      "sha256": "cf1fb4420f17b87953597b6b7f34aa25fe654c95a2385bf2d829487390bd536a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/report_execution.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/run_accounting.csv",
+      "bytes": 1859,
+      "sha256": "dc4b2cbca60728edfeb15cf5c43d19cfad5f0f2edddcebf42643ce8fd4c014bd",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/run_accounting.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/agent.zip",
+      "bytes": 848889,
+      "sha256": "c63443e4ea4dc9707b768c785e20fa7d4a8e35c4b79f9b011a8c7975db836e43",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/config.json",
+      "bytes": 5819,
+      "sha256": "4e2cde690f47c81f23347e180419555042f8832acddfd0af3b536c3f7f4cf683",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/curve.json.gz",
+      "bytes": 22087,
+      "sha256": "cc24849745dbdad9f298192081b97ff3c395cf15201d4eb31fd77d4c40883a63",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/final.npz",
+      "bytes": 78532,
+      "sha256": "a8879cc773143b32381ce09d7e7e87537882663d6def54516fed95d2e458c645",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/final.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/selected.npz",
+      "bytes": 78523,
+      "sha256": "a523ce0df5862ecb1feb771358727beadd1bf11d508fc40ea94181d55de159d8",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/selected.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/selected_agent.zip",
+      "bytes": 848893,
+      "sha256": "827bed82a5bfa3394a9906444a5ae1fb77c535cd98e4757b81901111ea560cc0",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/summary.json",
+      "bytes": 23253,
+      "sha256": "9e8ef47890cc9f5e3a05029e0b26abf68eced4bd42fd14bdc072ea6de133c2ff",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/training_trace.json.gz",
+      "bytes": 544617,
+      "sha256": "f3fba717b794b7effc6d82477a94a6aa6b3ccd0fa61a4d4b73ea83e930b85718",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_0/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/agent.zip",
+      "bytes": 848889,
+      "sha256": "f2c63132518f28b89d58ae27517de8dd62db3b6008650d9ff6808a9591ea0205",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/config.json",
+      "bytes": 5819,
+      "sha256": "a8ef6fa82a3f45abc578ea5f396dd8c28e93aac9eb642a503a137fe72d8d47a5",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/curve.json.gz",
+      "bytes": 22238,
+      "sha256": "32c999e4840615e00086ecaff93752695805af2593a771f3ac88ca1d246b546a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/final.npz",
+      "bytes": 78305,
+      "sha256": "4a624e60002b3a1a6c19eb4b67a43ce6df88421faf4918909b4ac16a4d5cbe51",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/final.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/selected.npz",
+      "bytes": 78374,
+      "sha256": "6f019bf209f1d561af108d1461cfef22aef310ec6b295a168e054c51096bec1a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/selected.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/selected_agent.zip",
+      "bytes": 848891,
+      "sha256": "62f4ee3db9ecfb1f1f0ea26525291813a9d33d84241ce0c95b8e929a785db2f8",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/summary.json",
+      "bytes": 23246,
+      "sha256": "b3a282d8be95721d72ad9e6e2441f3b855e68d6b517f3ce1b5facde2e2d9d445",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/training_trace.json.gz",
+      "bytes": 543784,
+      "sha256": "37e073383e757736a359e052ccd4d9415824db359a75e65eb2959b1dc2840edc",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_1/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/agent.zip",
+      "bytes": 848889,
+      "sha256": "05bf745c31728aa36e4d3ab889d19d28f9a4c53cc29138353a5abc332743a6a5",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/config.json",
+      "bytes": 5819,
+      "sha256": "c0a619ed032e4526684131222e624e29aa112676b6c04093d74d35f74af7436a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/curve.json.gz",
+      "bytes": 22150,
+      "sha256": "e42c6e12282bec58e40779aaaae9210c9d17ad4e7bffcd523c182a4690f2d809",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/final.npz",
+      "bytes": 78451,
+      "sha256": "c03edcadc5fdfae69bacb75ffeac1d0f81871e0204ba23be01d7865b33da447b",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/final.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/selected.npz",
+      "bytes": 78316,
+      "sha256": "3b8f2fcfcea0f7d6f65f8a8cb902338abeda3bacb163883f6dd8f2517530db07",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/selected.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/selected_agent.zip",
+      "bytes": 848893,
+      "sha256": "188778e8ee34e20080735e37687ad6eb039c8d87e54483d3079202d7cf70ace3",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/summary.json",
+      "bytes": 23240,
+      "sha256": "9fec94928613416bb2d247547849cbfae22f2977b3fadef1b1b9865a0cf76782",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/training_trace.json.gz",
+      "bytes": 544038,
+      "sha256": "80e646b832ea88f66f03eb667fd7c13424133fa951d4f0c477385259cf675ab3",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p50/seed_2/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/agent.zip",
+      "bytes": 848889,
+      "sha256": "e7347d0e61701252b293e30c7353096d94736b2036e2140e05b9a6cbf4c645ca",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/config.json",
+      "bytes": 5822,
+      "sha256": "ca7220e4f3637bca325b95d63dad4fd7401c07ff32f8b07a0eb977ef443a6100",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/curve.json.gz",
+      "bytes": 22207,
+      "sha256": "c7507c45f9bb88c51d1517a2c9a768a24c433bd40e19c985aea163e5d1940a9e",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/final.npz",
+      "bytes": 78637,
+      "sha256": "ff8cf679763e995dd58889f9b891043a8aff0e00560d0458cfb9faf30bc1a78d",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_0/final.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_0/final.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/selected.npz",
+      "bytes": 78294,
+      "sha256": "b579b065cbf935024598af48a655be0448cd0d5e3a7bb3f9f1f3e285125814cd",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_0/posthoc.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_0/posthoc.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/selected_agent.zip",
+      "bytes": 848892,
+      "sha256": "2396aed069e9f7e1b59859e096acc4c09a2626d769b7f12a46056ca566760b03",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/summary.json",
+      "bytes": 23267,
+      "sha256": "6fccc9bd2abc52dcaa9313c7a123c14bfa4898a005baa583d0d72424ba6c8762",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/training_trace.json.gz",
+      "bytes": 544724,
+      "sha256": "41445270147b784dc758b8a50341ac6cbc38e4d6f5541270a54af7938bd25f0a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_0/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/agent.zip",
+      "bytes": 848889,
+      "sha256": "9bbeb3c07cb71133db073f7102f0d7fd9629ab03e993d0b372784aae164a8583",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/config.json",
+      "bytes": 5822,
+      "sha256": "12bf3c10cf3baa0992e74362b5d2f88244280a9f5aae937ac28a2293515ed92f",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/curve.json.gz",
+      "bytes": 22230,
+      "sha256": "8e449bc607287b54f93d809493b98092f18f0267456eafc99644383a97b98b49",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/final.npz",
+      "bytes": 78520,
+      "sha256": "a5545fbbcfa07f2bbbd1dd72c9fcea8743361c500d1f938bcc283afe8fd56d0f",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_1/final.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_1/final.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/selected.npz",
+      "bytes": 78499,
+      "sha256": "c92d8e69f6e718086c8a7e5ff469ffae3df4aad34336c978197e70b7e777c5b5",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_1/posthoc.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_1/posthoc.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/selected_agent.zip",
+      "bytes": 848893,
+      "sha256": "8a39cb75e49f91f14400501e0636fdc9d8d523ce7cef6eaa56175b2cf97a28e3",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/summary.json",
+      "bytes": 23283,
+      "sha256": "e1aa3c0a5c8420da51a816edbfb3491c2c825fd6095c7b9b3d208df92966a600",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/training_trace.json.gz",
+      "bytes": 545628,
+      "sha256": "c8105831c16daf20948e31719056bd346bdf63fd62b5f9bd9bab7012dfb655ff",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_1/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/agent.zip",
+      "bytes": 848889,
+      "sha256": "f2d0e4ee2c2c52a5c773a4e7c80426949a4afe76fbfa8f9ec8678d1d1af1169e",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/config.json",
+      "bytes": 5822,
+      "sha256": "2f6517aff6ff5be78c9da0e054d20da9334f206879691d0b0254ffadff648b29",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/curve.json.gz",
+      "bytes": 22587,
+      "sha256": "1061c85971899c5755c268e2843c86d05439c0baaa650cc75f13699a1b4a9048",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/final.npz",
+      "bytes": 78457,
+      "sha256": "7eeea9890bbc6f0d768b1b483a9df213b20c85107d4c23523ebdf867b942e721",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_2/final.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_2/final.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/selected.npz",
+      "bytes": 78485,
+      "sha256": "be2b3e7bd770d4d4ad950d9f057f11ad1783ca717161edc7a6386a1caf1cf23a",
+      "resolved_path": "results/Phase1/CaseA/stability_diagnostics/runs/seed_2/selected.npz",
+      "symlink": "../../../../../stability_diagnostics/runs/seed_2/selected.npz"
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/selected_agent.zip",
+      "bytes": 848892,
+      "sha256": "da14f607086af4eafca9a0e1272e3f653f23d1c4fc8baa7742d74159283740ff",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/summary.json",
+      "bytes": 23301,
+      "sha256": "9003af38c79fa3a69b7cc566bb274ddba831ebf804dcf8f4437ecbd474fb8df3",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/training_trace.json.gz",
+      "bytes": 547305,
+      "sha256": "348b5a1d479c1b840a1fc7fff548ba975283733c19302b9b290dcb6c6abb981d",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p75/seed_2/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/agent.zip",
+      "bytes": 848889,
+      "sha256": "c8b1c1bfbc0e2c6f1caa49d3dfa994e0fdb38e8e31c2a857611ba575d7c9352c",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/config.json",
+      "bytes": 5835,
+      "sha256": "371c1bb636c17ca560d18f26add7b5dd72e49cff27bb1eeb0ea8ee2b98cbd38f",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/curve.json.gz",
+      "bytes": 22535,
+      "sha256": "200821479284992de07ae39948cb5a6a86d55c918322ca21aac2ae85ebd68beb",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/final.npz",
+      "bytes": 78599,
+      "sha256": "49cc1c508425bf4cf8952025b33bdc63e73b253bd1a02f49788e425a9802c4bf",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/final.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/selected.npz",
+      "bytes": 78701,
+      "sha256": "0521b0d0b0f2580ac1ba80a2caee9b6f7988f09dd1f055496480b9633ef9baac",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/selected.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/selected_agent.zip",
+      "bytes": 848893,
+      "sha256": "9f7167e34051fe35aaa27410c32eb96c7490591c4528f4e8070cd4eb6110d3a0",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/summary.json",
+      "bytes": 23338,
+      "sha256": "3ba2bd1dcb328bf6a1d4409ac575dbb800b9a8e4c4165e3cabff3e1dccbb5a8a",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/training_trace.json.gz",
+      "bytes": 545692,
+      "sha256": "6cd594eadf662612cb1f7771bc2922da893c0eee7a472f9179733048c375765c",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_0/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/agent.zip",
+      "bytes": 848889,
+      "sha256": "0d55823a4b6934cb57874eb7cff72fa0deb46ea1236b49380a7cef41da2491a4",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/config.json",
+      "bytes": 5835,
+      "sha256": "639c1542472f0d44291d2627f2a8df53a48a5ff7fbec751224a760755c79ec8d",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/curve.json.gz",
+      "bytes": 22332,
+      "sha256": "c457af1f61992157d1ca755a11e50b8b4586e89dbd115ce3b12d28167ed4c58b",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/final.npz",
+      "bytes": 78381,
+      "sha256": "0214fde116a8c03d0634d852d3fc54cfcb01b39186761f34a2a46d4232db2d03",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/final.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/selected.npz",
+      "bytes": 78546,
+      "sha256": "aaa4045f26055d2dfa4febdc20175e67bc471b2e90f19312c950fce439d3e05f",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/selected.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/selected_agent.zip",
+      "bytes": 848893,
+      "sha256": "22a78464f58afd9b1772c2fd6feb15742c3d0974e0068792f775bd43cf7e87b6",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/summary.json",
+      "bytes": 23306,
+      "sha256": "77ff247d523194b9508565f00bc9ff0d3d89bd40bb83ce3b160c37eaf4cf5b6e",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/training_trace.json.gz",
+      "bytes": 545791,
+      "sha256": "e0ac85fc5e7dfc162fa58cc46d981375af353ddce64ef4fbbe4fb433c06aa33b",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_1/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/agent.zip",
+      "bytes": 848889,
+      "sha256": "e2e48386774af5c29c68f3bd975d123423d401c33b56dad33318d08272a878b6",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/config.json",
+      "bytes": 5835,
+      "sha256": "2a4fc43fdcfca07f427ae5b141c1b9ebc44862bb7ad7fa17f270c771506c2f50",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/config.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/curve.json.gz",
+      "bytes": 22398,
+      "sha256": "8deb133340750584fe935ac9b60607f961e704656389c837cd54c40e25228448",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/curve.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/final.npz",
+      "bytes": 78517,
+      "sha256": "16c7c1d29f6b03260176db4520bddab5f31642f870471e28be0c77bdb09c9d2e",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/final.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/selected.npz",
+      "bytes": 78584,
+      "sha256": "a6e89dafca43774cf7ec6ad8e5db0f07820dfdd2785cd2be99d8d332770923a3",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/selected.npz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/selected_agent.zip",
+      "bytes": 848892,
+      "sha256": "bba307b58a52e2d51000319028dda7f0e500cb1a89e6c576352e1af2f10bc210",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/selected_agent.zip",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/summary.json",
+      "bytes": 23348,
+      "sha256": "0c49d5409158abd1a9927cd7a5cd6ea54b16ae9e1a6720cbc5b2e42371c45763",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/summary.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/training_trace.json.gz",
+      "bytes": 544161,
+      "sha256": "6d57b9df3321d3eadfd7de350b4fa7bfe85d368fb671cc0c06c5117c758d8225",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/runs/lambda_0p90/seed_2/training_trace.json.gz",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/selected_final_stability.csv",
+      "bytes": 1293,
+      "sha256": "862054ecad9be1552e109d98463b62b6c6c802fcef670dad08c69b9f42d92c29",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/selected_final_stability.csv",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/storage_after.json",
+      "bytes": 22491,
+      "sha256": "1c55287b4d8f2e2a43401d9bcf5f46d3f576bebc5a3117c9dd371300b3dce366",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/storage_after.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/storage_before.json",
+      "bytes": 10319,
+      "sha256": "48c210dfda75944f8f2055fb0b07e5a92bcdcbedeb13bfbe4793e658de9a2d9e",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/storage_before.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/tests.json",
+      "bytes": 2970,
+      "sha256": "d7f051af51b47bb726f7c718b058e3c6ade29a08824347705b6fb5234f2d02d7",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/tests.json",
+      "symlink": null
+    },
+    {
+      "path": "results/Phase1/CaseA/reward_weights/sac128/training_samples.csv.gz",
+      "bytes": 4324803,
+      "sha256": "8fc7a8c5fb8606eb77fdd8b59c72c4d40e75c34033079c845f88855e7156023c",
+      "resolved_path": "results/Phase1/CaseA/reward_weights/sac128/training_samples.csv.gz",
+      "symlink": null
+    }
+  ],
+  "protected_files_unchanged": true
+}
