@@ -1,0 +1,31 @@
+{
+  "issue": {
+    "id": 7103229931,
+    "url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/31",
+    "title": "[RL/Phase 1] Case A・MAP8音：SAC隠れ層数比較（2/3/4層・幅128）とTarget別スペクトログラム再整理",
+    "issue_number": 31,
+    "body": "## 目的・背景\n\n今回のMTGでは，Case Aの8種類の音に対し，**音ごとに条件を変えるのではなく，全Targetに共通する条件で音響誤差をできる限り小さくする**という方針を確認した．[Issue #30](https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/30) の単一音学習の24 runを基準とし，SACの隠れ層数を増やす効果を検証する．特にサブハーモニクスを含むように見える音の再現性に注目するが，スペクトログラム・波形・周波数構造の確認前に失敗原因を断定しない．\n\n[Issue #21](https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/21) の[ネットワーク幅比較REPORT](https://github.com/tatsukawa0353/Birdsong_tatsukawa/blob/main_deeplearning/Deeplearning/results/Phase1/CaseA/network_width/REPORT.md) では，SACのFinal平均E_total（3seed）が32×32：0.25334，64×64：0.23492，128×128：0.18515，256×256：0.24870だった．当時の1種類のTarget・旧報酬において128×128が良好だったため，**今回は各層の幅を128に固定し，深さを2→3→4層へ変更する**．深さ変更に伴うネットワークパラメータ数の増加も記録し，改善を深さ単独の因果効果や全音での唯一の最適構造と断定しない．報酬関数や手法の比較は今回行わない．\n\n基準成果：[Issue #30 REPORT](https://github.com/tatsukawa0353/Birdsong_tatsukawa/blob/main_deeplearning/Deeplearning/results/Phase1/CaseA/map_8targets/REPORT.md)．\n\n## 1. 実験条件\n\n| 条件 | Actor/Criticの隠れ層 | 新規学習 |\n| --- | --- | ---: |\n| A：既存基準 | [128,128] | 0（#30の24 runを読取専用で再利用） |\n| B：3層 | [128,128,128] | 8 Target ×3 seed＝24 run |\n| C：4層 | [128,128,128,128] | 8 Target ×3 seed＝24 run |\n\n**新規48 run，各4096学習試行（計196608試行），独立評価33点/run（1584音）**．基準Aを含めて72 runを比較する．Target・seed・構造ごとに方策・optimizer・Replay Buffer・環境を独立初期化する．転移学習は使用しない．同じseedは同じ初期候補列や学習軌跡を保証しない．\n\n### 共通固定条件（#30の実効設定を継承）\n\n- Case A（分岐なし，alpha_r=beta_r=0），一定3D絶対値制御，1 episode=1 action．ε_l，p_s，f0_l（資料のf_e，開閉外力係数）を探索．\n- ε_l∈[2.5e7,5.0e7]，p_s∈[2.5e6,4.0e6]，f0_l∈[49000,800000]．右ε_r=3.5e7，f0_r=49000固定，x0=.02 cm，D=.01．\n- 既存8 Target（T1～T8）の保存済み波形/hash・正解制御を再利用し，任意の変更・再生成をしない．全Targetの生成時f0_l=49000だが，**学習時f0_lは未知変数のまま**．既知の正解を探索・教師データに利用しない．\n- SAC MlpPolicyのみ，Actor/Critic双方に同じnet_archを適用．活性化関数・lr=3e-4・batch32・gamma1・buffer50000・warmup16・train_freq1・gradient_steps1・ent_coef=auto_0.01等は#30の実効設定を維持．\n- 音長0.20 s，50 kHz，native dt=1e-7 s，初期状態・遅延履歴・音響フィルタ・STFT・正規化を維持．\n- 学習報酬 r=−J，J=0.75 E_spec+0.25 E_env（λ=.75）．共通評価 E_total=E_spec+E_env．**報酬・学習率・探索範囲・探索方式・学習予算を変更しない**．\n- seed0/1/2，独立評価0,128,...,4096の33点（決定論的方策）．実験前に#30の設定・目標hash・実際のActor/Critic層構成を検証し，短いスモークテストを実施．追加テストは本学習に混入しない．完了済みrunを重複実行しない．\n\n## 2. 評価・共通学習条件の検討\n\n- 主評価：Final（4096試行終了後の決定論的方策）について，TargetごとのE_total/E_spec/E_env，3seed個別値・平均±標本SD，持続発声の有無（#30のproxy）を比較．失敗・非持続seedも含める．\n- Selected（33独立評価のうち最小J）も別集計し，途中の良い方策の発見とFinalでの保持を区別する．SelectedをFinalに置き換えない．\n- 8 Target別に3構造の学習曲線・最終誤差・制御値を比較．基準Aとの差を同一Target/seedで記録する．音ごとの誤差平均だけでなく，8音全体の平均，最も誤差の大きいTarget，持続発声率，暫定E_total≤0.10の到達数・初到達stepも示す．閾値は参考基準で聴覚的同一性を保証しない．Targetごとの誤差正規化の違いに留意する．\n- 目標音・生成音の制御パラメータ（ε_l,p_s,f0_l）・既存定義のF0/SE/HNR/SCIを比較する．ACI等の新指標を報酬へ追加しない．判定不能の音響指標はNA・理由を明記し，0と同一視しない（旧実装が0を返す場合は判定フラグ併記）．\n- #30の保存波形を使い，精度の悪い音について非持続発声，倍音/サブハーモニクス構造，周期倍化とF0推定器の不確実性，Selected→Finalの差を分けて確認する．物理的に正解値と異なる場合も音響評価とは区別する．\n- **音ごとに異なる構造を事後選択しない**．8音へ同一構造を採用する前提で，平均・難再現音・全seed安定性のトレードオフを整理する．3層/4層で改善しない場合もその結果を報告し，今回の結果だけで学習可能性や報酬変更の不要性を断定しない．\n\n## 3. スペクトログラムの再整理（既存基準Aを含む）\n\n旧#30の複数Targetを一括表示した図は視認性が低いため，**1 Targetにつき1枚，2×2にTarget・seed0・seed1・seed2の4スペクトログラムを配置**する．\n\n| 左上 | 右上 |\n| --- | --- |\n| Target | Seed 0（生成音・E_total） |\n| Seed 1（生成音・E_total） | Seed 2（生成音・E_total） |\n\n- **4つの小図のそれぞれに横軸 Time [s] と縦軸 Frequency [kHz] のラベル・数値目盛を必ず表示**．共有軸による内部の軸ラベル・目盛の省略をしない（PowerPointで個別切出し可能）．\n- 時間範囲0～0.20 s，周波数範囲0～10 kHz，表示用STFT・カラーマップは#30の仕様を再利用．Target最大PSDを同じ目標音の生成音の共通参照とし，同一Targetの全構造・seed・Final/Selectedで同じdB表示範囲を使用．4図の共通カラーバーを表示し，校正済みdB SPLとは扱わない．個別ピーク正規化を用いて振幅差を隠さない．\n- 全生成音の共通E_totalを明記．FinalとSelectedは**別々のPNG**として保存し混同しない．A/B/C各構造・8 Target・2採用区分＝48枚の比較画像（既存Aの16枚再描画を含む）．Target ID，構造，採用区分をファイル名・索引で特定できるようにする．\n- 保存済み波形・数値から描画する．Aの再学習は一切不要．既存の全体集約図・波形・モデル・CSVは今回削除/上書きしない．\n- `Deeplearning/plot_style.py` の既存方針に準拠．全小図の軸ラベル・目盛・色範囲・フォント・誤差値とタイトルが読みやすいこと，文字切れ・重なりがないことを目視/機械的に検査．不要な重複図は生成しない．\n- 音響特徴量は保存値を活用し，Targetとseed0/1/2のF0/SE/HNR/SCIを直接比較できる共通軸の図も最小限追加する（Final/Selectedを混在させず，NAを明示）．この可視化は学習報酬に組み込まない．\n\n## 4. 作業順と並行作業\n\n1. 作業環境・基準設定の確認，深さ変更の実装・スモークテスト．\n2. 48 runを計算資源に応じて並列実行（3層・4層に依存関係はないが，CPU/メモリ競合に注意）．\n3. **追加計算と独立に**，基準Aのスペクトログラム再描画・音響特徴量のTarget/生成比較・難再現音の確認を進められる．実験中の設定や採用基準を結果に応じて変更しない．\n4. 新規結果の監査・比較図作成・共通条件の評価．\n5. GCRLへの本格移行は本結果を踏まえて別Issueで行う．本Issueでは他手法，Case B，実歌，転移学習，報酬変更を追加しない．\n\n## 5. 保存・完了条件\n\nブランチ：`main_deeplearning`．保存先案：`Deeplearning/results/Phase1/CaseA/map_8targets_network_depth/`．#30のデータは読取専用参照し，不必要に複製しない．新規出力先に既存基準の再描画図・新規モデル/波形・集計をまとめ，索引から辿れるようにする．\n\n- [ ] 基準設定・Target/hash・層数を監査し，幅以外の深さ変更に伴う実効差を確認（幅128固定）\n- [ ] 48新規runの完了・失敗を記録，4096試行・計算量・実時間・source hash・設定・独立評価・モデル・Final/Selected波形と誤差を保存／再生検証\n- [ ] A/B/CのTarget/seed別・平均±SDの誤差/学習曲線・物理制御・持続発声と音響指標を整理\n- [ ] 全48枚のTarget別2×2スペクトログラム（軸は全小図に表示）を確認し，読みやすい索引を作成\n- [ ] #30の既存成果保護・再学習0を検証\n- [ ] REPORT.mdに共通構造の候補，難再現音への効果，未解決点とGCRL移行判断を記載\n\n**本Issueは実験指示書であり，追加学習・再描画は未実施．**",
+    "state": "open",
+    "user": {
+      "login": "tatsukawa0353",
+      "name": "tatsukawa0353",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/206506517?v=4",
+      "id": 206506517
+    },
+    "assignees": null,
+    "labels": null,
+    "milestone": null,
+    "state_reason": null,
+    "comments": 0,
+    "created_at": "2026-12-18T13:42:03Z",
+    "updated_at": "2026-12-18T13:42:03Z",
+    "closed_at": null,
+    "display_url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/31",
+    "display_title": "[RL/Phase 1] Case A・MAP8音：SAC隠れ層数比較（2/3/4層・幅128）とTarget別スペクトログラム再整理"
+  },
+  "url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/31",
+  "title": "[RL/Phase 1] Case A・MAP8音：SAC隠れ層数比較（2/3/4層・幅128）とTarget別スペクトログラム再整理",
+  "display_url": "https://github.com/tatsukawa0353/Birdsong_tatsukawa/issues/31",
+  "display_title": "[RL/Phase 1] Case A・MAP8音：SAC隠れ層数比較（2/3/4層・幅128）とTarget別スペクトログラム再整理"
+}

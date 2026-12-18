@@ -1,0 +1,58 @@
+{
+  "input_npz_sha256": "2a7978e00ec96334fb6cd91b2a57266d8b5e278230bca1187cc34846a4bbbc5f",
+  "definition": {
+    "module_sha256": "b7fa7a37f3e141fcfbb3a2f9480d3fd3419bf5d1fc9024d806b252b40355d743",
+    "legacy": {
+      "SE_source": "legacy/analysis/Birdsong_complex_ver2.0.py",
+      "SE_source_sha256": "ae3bb7f565c68d04cc574780d28d533b8c8c40004c89f12637d8938aa6e0369d",
+      "HNR_SCI_source": "legacy/analysis/Birdsong_HNR_index.py",
+      "HNR_SCI_source_sha256": "b046000227f4cb7d0c46b38b35229825ae01a653bd5068dcb2281e7dae3d7181",
+      "ROI_s": [
+        0,
+        0.2
+      ],
+      "legacy_ROI_start_s": 0.0,
+      "legacy_native_rate": 10000000.0,
+      "current_audio_rate": 50000,
+      "resampling": "scipy.signal.resample,50kHz->10MHz; no added information",
+      "SE": {
+        "window": "blackmanharris",
+        "nperseg": 245760,
+        "noverlap": 184320,
+        "band_Hz": [
+          250,
+          12000
+        ],
+        "normalization": "Shannon base2 / log2(number of band bins)",
+        "silence_gate_peak_PSD": 100000.0
+      },
+      "HNR_SCI": {
+        "frame_s": 0.01,
+        "hop_s": 0.005,
+        "AC_search_Hz": [
+          250,
+          3500
+        ],
+        "minimum_HNR_dB": 3.8,
+        "minimum_active_ratio": 0.7,
+        "minimum_active_duration_s": 0.08,
+        "SCI": "Welch band250..12000Hz centroid / f_AFF; withheld by original status gates"
+      },
+      "historical_raw_map_available": false,
+      "historical_audio_comparison": "not executable: original49k MAP/audio absent",
+      "caution": "Current0.20s filtered signals share analysis settings. Historical0.12s/raw/no-filter sources and x0/version ambiguities prevent claiming exact prior-MAP equality. SE0 can mean legacy band-power gate failure."
+    }
+  },
+  "features": {
+    "SE": 0.34442228908203953,
+    "legacy_HNR_dB": 8.658217873830315,
+    "legacy_f_AFF_candidate_Hz": 833.1944675887352,
+    "f0_Hz": 833.1944675887352,
+    "SCI": 5.119646264188911,
+    "legacy_f_MSF_Hz": 4265.660943333537,
+    "legacy_status": "OK",
+    "f0_unavailable_reason": null,
+    "PSD_dominant_Hz": 4150.390625,
+    "own_peak_late_ac_ratio": 0.43870214504176885
+  }
+}
