@@ -40,3 +40,5 @@
 <!-- issue32:begin -->
 2026-12-19 Issue #32：[Case A・MAP8音の長期学習/warmup比較](Phase1/CaseA/map_8targets_warmup_budget/README.md)。72run・1,179,648学習音・9,288独立評価を完了。同run4096/8192/16384を比較し、A4096の24runは#30と完全一致。最小のFinal8音平均はwarmup256・4096の0.150241。T1の固定誤差MAP・候補分布、全条件の保持/音響特徴量、48スペクトログラムとモデル再生監査を保存。
 <!-- issue32:end -->
+
+2026-12-19 Issue #33：[MAP8音・行動写像と発声不一致比較](Phase1/CaseA/map_8targets_action_mapping_voicing/README.md)。72新規runと24既存run、保存データによるCritic診断・比較図・監査。
