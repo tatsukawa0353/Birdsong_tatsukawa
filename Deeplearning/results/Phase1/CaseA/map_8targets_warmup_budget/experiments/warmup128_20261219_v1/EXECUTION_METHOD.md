@@ -1,0 +1,9 @@
+# 夜間実行方式
+
+ホストのlogind実効値KillUserProcesses=false、現在のcgroupはuser@ manager外のsession-3681.scope。Linger=falseのuserサービスを使わず、許可されたnohup+setsidで端末から分離する。サーバ/ユーザー設定は変更しない。
+
+起動用コマンドが終了した後も、probeがPPID1・独立SID・stdin/stdout/stderr非TTYの状態で10回のheartbeatを完了した。preflight/persistence_audit.jsonとprobe_launcher.jsonに記録。これにより通常のSSH/VS Code切断時のHUP/ログアウトで終了しない構成を確認した。サーバ停止や管理者による強制停止はcheckpoint復旧の対象。
+
+PLANの当初案systemd user serviceをこの方式へ変更する。学習・診断条件/予算は変更しない。issue32_launch.pyが起動後の実PIDを取得してjob.jsonの実行方式/状態確認コマンドを実方式へ更新し、launcher.jsonを記録する。
+
+状態確認はlauncher.jsonのstatus_command、進捗はjob_progress.json・各run/progress.json、標準出力はrun.log。完了後は同じプロセスが集計・図・再生監査・REPORTを実行する。
