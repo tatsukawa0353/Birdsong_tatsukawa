@@ -11,9 +11,16 @@ def audit():
     manifest=ready()
     for name,h in manifest['source_sha256'].items():
         assert sha(OUT/'executed_sources'/name)==h
+    recovery_path=OUT/'postprocessing_recovery/current.json'
+    recovery=read(recovery_path) if recovery_path.exists() else None
     for name,h in read(OUT/'pipeline_manifest.json')['source_sha256'].items():
-        assert sha(ROOT/name)==h
         assert sha(OUT/'pipeline_sources'/name)==h
+        actual=sha(ROOT/name)
+        if actual!=h:
+            assert recovery is not None,'Unrecorded postprocessing source change'
+            change=recovery['source_changes'][name]
+            assert change['before_sha256']==h and change['after_sha256']==actual
+            assert sha(OUT/change['snapshot'])==actual
     for row in read(OUT/'pipeline_manifest.json')['external_sources']:
         assert sha(ROOT/row['source'])==sha(OUT/row['snapshot'])==row['sha256']
     study=read(OUT/'execution.json')

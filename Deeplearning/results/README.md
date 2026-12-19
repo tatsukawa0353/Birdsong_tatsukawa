@@ -38,5 +38,5 @@
 2026-12-18 Issue #31：[Case A・MAP8音のSAC隠れ層数比較](Phase1/CaseA/map_8targets_network_depth/README.md)。幅128固定、3/4層の48run・196,608学習音・1,584独立評価を完了し、既存2層24runを読取専用で比較した。192音の新規モデル/制御再生が完全一致。Finalの8音平均E_totalは2/3/4層で0.16430/0.18114/0.18382で、2層を共通基準として維持する。T2は深さ追加で改善した一方、T1の非持続とSelected→Finalの劣化が残った。[Target別2×2スペクトログラム48枚の表示改訂版](Phase1/CaseA/map_8targets_network_depth/experiments/depth128_20261218_v1/figures/spectrograms_legacy_scale_20261218/README.md)は前期の軸/目盛46pt、STFT実描画範囲0.012288〜0.184320秒を使用し、全小図のラベル・目盛りと同Targetの色軸を統一した。描画修正に伴う学習・物理計算・音響誤差再計算は0。初回の外部中断24attemptと未確定の追加計算量は[実行復旧記録](Phase1/CaseA/map_8targets_network_depth/experiments/depth128_20261218_v1/EXECUTION_RECOVERY.md)に別計上した。
 
 <!-- issue32:begin -->
-2026-12-19 Issue #32：[Case A・MAP8音の長期学習/warmup比較](Phase1/CaseA/map_8targets_warmup_budget/README.md)。事前監査・warmup検査・実物理スモーク・SIGTERM復旧・別プロセスからの完全復元・nohup切断継続試験を通過。warmup16/256/1024×8Target×3seedの72runを16384試行まで実行し、T1固定2936点の独立MAPを併行する。完了後に集計・48スペクトログラム・モデル再生監査・REPORTまで自動生成する。
+2026-12-19 Issue #32：[Case A・MAP8音の長期学習/warmup比較](Phase1/CaseA/map_8targets_warmup_budget/README.md)。72run・1,179,648学習音・9,288独立評価を完了。同run4096/8192/16384を比較し、A4096の24runは#30と完全一致。最小のFinal8音平均はwarmup256・4096の0.150241。T1の固定誤差MAP・候補分布、全条件の保持/音響特徴量、48スペクトログラムとモデル再生監査を保存。
 <!-- issue32:end -->

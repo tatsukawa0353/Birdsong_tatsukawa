@@ -213,7 +213,7 @@ def maps():
                     cmap=ListedColormap(['#eeeeee','#0072B2','#CC79A7']),norm=BoundaryNorm([-.5,.5,1.5,2.5],3),rasterized=True)
                 ax.set(xlabel=r'$\varepsilon_l$ [$10^6$ model units]',ylabel=r'$p_s$ [$10^6$ model units]',
                     xlim=(es[0]/1e6,es[-1]/1e6),ylim=(ps[0]/1e6,ps[-1]/1e6));tag(ax,f'$f_{{0,l}}$ = {f0:g}')
-            bar=colorbar(fig,mesh,axes,label='Voicing proxy class');bar.set_ticks([0,1,2],['Non-sustained','Sustained','Numerical failure'])
+            bar=colorbar(fig,mesh,axes,label='Voicing proxy class');bar.set_ticks([0,1,2],labels=['Non-sustained','Sustained','Numerical failure'])
             save(fig,f'T1_{region}_MAP_voicing',kind='diagnostic_voicing',region=region,interpolated=False)
     with context():
         fig,axes=plt.subplots(1,2,figsize=(40,15))
@@ -279,6 +279,10 @@ def entropy():
 def all_figures():
     FIG.mkdir(parents=True,exist_ok=True)
     spectrograms();learning();endpoints_and_controls();acoustic_features();maps();exploration(True);exploration(False);entropy()
+    index_figures()
+
+
+def index_figures():
     manifest=read(FIG/'manifest.json')
     specs=[r for r in manifest['images'] if r['kind']=='spectrogram']
     assert len(specs)==48
