@@ -1,0 +1,207 @@
+{
+  "TD3": {
+    "effective": {
+      "learning_rate": 0.0003,
+      "gamma": 1.0,
+      "batch_size": 32,
+      "buffer_size": 50000,
+      "learning_starts": 256,
+      "gradient_steps": 1,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "target_policy_noise": 0.2,
+      "target_noise_clip": 0.5,
+      "n_steps": 1,
+      "use_sde": false,
+      "train_freq": {
+        "frequency": 1,
+        "unit": "step"
+      },
+      "device": "cpu",
+      "net_arch": [
+        128,
+        128
+      ],
+      "optimizer_groups": {
+        "actor": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ],
+        "critic": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ]
+      }
+    },
+    "network": {
+      "actor_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          3
+        ]
+      ],
+      "critic_layers": [
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ]
+      ],
+      "actor_parameters": 18051,
+      "critic_parameters": 36354,
+      "total_policy_parameters": 108810,
+      "activation": "ReLU",
+      "critic_target_parameters": 36354,
+      "actor_target_parameters": 18051,
+      "entropy_parameter_count": 0
+    },
+    "previous_config": "results/Phase1/CaseB/new_T3_C3_3d4d/preflight/smoke/runs/C3/3D/TD3/seed_0/config.json",
+    "previous_config_sha256": "cc1bff3f841d0ff6da97a542e388431803dbb62bfcb8ef2171c56e9eefbb20d5",
+    "activation": "ReLU",
+    "changes": "learning_starts 16→256"
+  },
+  "PPO": {
+    "effective": {
+      "learning_rate": 0.0003,
+      "gamma": 1.0,
+      "batch_size": 32,
+      "n_steps": 128,
+      "n_epochs": 10,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": true,
+      "target_kl": null,
+      "use_sde": false,
+      "clip_range": 0.2,
+      "clip_range_vf": null,
+      "device": "cpu",
+      "net_arch": {
+        "pi": [
+          128,
+          128
+        ],
+        "vf": [
+          128,
+          128
+        ]
+      },
+      "optimizer_groups": {
+        "policy_value": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-05,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ]
+      }
+    },
+    "network": {
+      "actor_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          3
+        ]
+      ],
+      "value_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          1
+        ]
+      ],
+      "actor_parameters": 18054,
+      "value_parameters": 17793,
+      "total_policy_parameters": 35847,
+      "activation": "ReLU",
+      "log_std_parameters": 3
+    },
+    "previous_config": "results/Phase1/CaseB/new_T3_C3_3d4d/preflight/smoke/runs/C3/3D/PPO/seed_0/config.json",
+    "previous_config_sha256": "ead5ef500cda1f76c0ea8acdd5b86dfc7843b277a073cde5269a0a02f73ff466",
+    "activation": "ReLU",
+    "changes": "Tanh→ReLU to unify hidden activation; same other effective settings"
+  }
+}
