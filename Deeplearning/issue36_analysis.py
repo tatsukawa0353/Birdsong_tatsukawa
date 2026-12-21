@@ -282,10 +282,10 @@ def finalize(workers=8):
     write(OUT/'replay_audit.json',dict(passed=all(r['passed'] for r in replays),new_sounds=sum(r['accounting']['episodes'] for r in replays),SAC_reused=96))
     features()
     from .issue36_figures import all_figures
-    all_figures();protection();report()
+    manifest=all_figures();protection();report()
     from PIL import Image
-    manifest=read(OUT/'figures/manifest.json')
-    assert sum(r['kind']=='spectrogram' for r in manifest)==64
+    assert sum(r['kind']=='spectrogram' for r in manifest)==48
+    assert len(manifest)==58
     for r in manifest:
         p=ROOT/r['path'];assert sha(p)==r['sha256'] and not r['text_clipping']
         with Image.open(p) as im:im.verify()
@@ -305,7 +305,7 @@ def finalize(workers=8):
         for link in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
             if '://' not in link and not link.startswith('#') and link!='final_audit.json':
                 assert (doc.parent/link).exists(),(doc,link)
-    write(OUT/'final_audit.json',dict(passed=True,new_runs=48,reused_runs=48,spectrograms=64,images=len(manifest),
+    write(OUT/'final_audit.json',dict(passed=True,new_runs=48,reused_runs=48,spectrograms=48,images=len(manifest),
         new_replays=read(OUT/'replay_audit.json')['new_sounds'],old_physical_recalculations=0,
         candidate_csv_gzip_lossless=True,capacity_passed=True,links_valid=True))
     index=ROOT/'results/README.md'

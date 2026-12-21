@@ -30,3 +30,13 @@ git rev-list --objects '@{u}..HEAD' | git cat-file --batch-check='%(objectname) 
 ```
 
 Git履歴書換え、LFS導入、commit/pushは行わない。
+
+## 2026-12-22の図表示改訂
+
+完了済みのIssue #36の学習・集計は保持済み。現行図は保存CSVと保存画像だけで再描画する。リポジトリ直下で次を実行する。
+
+```sh
+MPLBACKEND=Agg MPLCONFIGDIR=/tmp/issue36-mpl Deeplearning/.venv-rl/bin/python -m Deeplearning.issue36_figures
+```
+
+旧実行時manifest・source snapshotは原本を保持する。現在の描画プログラムは表示改訂版であるため、旧固定source hashによる全学習・後処理再開とは区別する。[現行図](figures/README.md)。

@@ -1,43 +1,47 @@
-"""Publication figures generated from retained data only."""
-import hashlib
-import io
+"""Publication figures for SAC (E2), TD3 and PPO from retained results.
+
+Completed spectrograms are referenced by hash, so a saved-data redraw only
+renders the E_total learning curves and the two error comparison figures.
+"""
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import numpy as np
+from PIL import Image
 import matplotlib.pyplot as plt
-from .plot_style import context,colorbar,STD_ALPHA
+
+from .plot_style import context, colorbar, STD_ALPHA
 from .issue31_figures import validate_canvas
 from .issue31_spectrograms import verify_panels
-from .acoustic_views import display_psd,relative_db
-from .issue36_data import *
-from .issue36_analysis import point,csv_read,series
+from .acoustic_views import display_psd, relative_db
+from .issue36_data import ROOT, OUT, OLD, BASE, TARGETS, SEEDS, target_path, read, write, sha
+from .issue36_analysis import point, csv_read
 
-FIG=OUT/'figures'
-COLORS={'D':'#222222','E2':'#D55E00','TD3':'#0072B2','PPO':'#009E73'}
-LABELS={'D':'SAC-D','E2':'SAC-E2','TD3':'TD3','PPO':'PPO'}
-MANIFEST=None
+FIG = OUT / 'figures'
+CURRENT_MANIFEST = 'current_manifest.json'
+PLOT_CONDITIONS = ('E2', 'TD3', 'PPO')
+COLORS = {'E2': '#D55E00', 'TD3': '#0072B2', 'PPO': '#009E73'}
+LABELS = {'E2': 'SAC', 'TD3': 'TD3', 'PPO': 'PPO'}
+STEPS = np.arange(0, 4097, 128)
+ERROR_METRICS = ('E_total', 'E_spec', 'E_env')
+ERROR_LABELS = (r'$E_{\rm total}$', r'$E_{\rm spec}$', r'$E_{\rm env}$')
 
 
-def save(fig,name,kind,**metadata):
-    global MANIFEST
-    FIG.mkdir(parents=True,exist_ok=True)
-    if MANIFEST is None:MANIFEST=read(FIG/'manifest.json') if (FIG/'manifest.json').exists() else []
-    dpi=120 if kind=='spectrogram' else 100
+def save(fig, stage, name, kind, **metadata):
+    dpi = 120 if kind == 'spectrogram' else 100
     fig.set_dpi(dpi)
-    audit=validate_canvas(fig)
-    buffer=io.BytesIO();fig.savefig(buffer,format='png',dpi=dpi);plt.close(fig)
-    data=buffer.getvalue();digest=hashlib.sha256(data).hexdigest()
-    p=FIG/f'{name}.png'
-    if p.exists():assert sha(p)==digest,p
-    else:
-        tmp=p.with_suffix('.tmp');tmp.write_bytes(data);os.replace(tmp,p)
-    record=dict(path=str(p.relative_to(ROOT)),sha256=digest,kind=kind,**audit,**metadata)
-    prior=next((r for r in MANIFEST if r['path']==record['path']),None)
-    if prior is not None:assert prior==record
-    else:MANIFEST.append(record);write(FIG/'manifest.json',MANIFEST)
-    print(p.name,flush=True)
+    audit = validate_canvas(fig)
+    path = stage / f'{name}.png'
+    fig.savefig(path, dpi=dpi, format='png')
+    plt.close(fig)
+    with Image.open(path) as im:
+        im.verify()
+    return dict(path=str((FIG / path.name).relative_to(ROOT)), sha256=sha(path),
+                kind=kind, **audit, **metadata)
 
 
-def spectrogram(t,c,role,paths=None,metrics=None):
+def spectrogram(t,c,role,stage):
     settings=read(BASE/'display_settings.json');limits=settings['color_limits_db']
     with np.load(target_path(t)) as z:f,times,psd,reference=display_psd(z['audio'])
     assert reference==settings['target_reference_psd'][t]
@@ -47,7 +51,7 @@ def spectrogram(t,c,role,paths=None,metrics=None):
         for ax,s in zip(axes.ravel(),(None,*SEEDS)):
             if s is None:power=psd;label='Target'
             else:
-                p=point(c,t,s) if paths is None else paths[s]
+                p=point(c,t,s)
                 with np.load(p/f'{role}.npz') as z:ff,tt,power,_=display_psd(z['audio'])
                 np.testing.assert_array_equal(f,ff);np.testing.assert_array_equal(times,tt)
                 error=read(p/'metrics.json')[role]['acoustic_error']
@@ -61,114 +65,153 @@ def spectrogram(t,c,role,paths=None,metrics=None):
             ax.set_title(label,loc='left',fontsize=30,pad=20)
         bar=colorbar(fig,mesh,axes);bar.set_label('Relative PSD [dB]',fontsize=46,labelpad=28);bar.ax.tick_params(labelsize=46)
         fig.canvas.draw();verify_panels(fig,axes,times,limits)
-        save(fig,f'{t}_{c}_{role}_spectrogram','spectrogram',target=t,condition=c,role=role,
+        return save(fig,stage,f'{t}_{c}_{role}_spectrogram','spectrogram',target=t,condition=c,role=role,
             input_files=refs,seed_errors=errors,time_limits_s=times[[0,-1]].tolist(),target_reference_PSD=reference,
             axis_label_pt=46,tick_pt=46,db_limits=limits,time_shift_s=0,STFT_unchanged=True)
 
 
-def learning(rows):
-    for t in TARGETS:
+def seed_series(rows, target, condition, seed):
+    values = sorted((r for r in rows if (r['target'], r['condition'], int(r['seed']))
+                     == (target, condition, seed)), key=lambda r: int(r['trial']))
+    np.testing.assert_array_equal([int(r['trial']) for r in values], STEPS)
+    return [float(r['E_total']) for r in values]
+
+
+def learning(rows, stage):
+    """One axis: the original upper-left mean ± sample SD E_total panel."""
+    records = []
+    for target in TARGETS:
         with context():
-            fig,axes=plt.subplots(2,3,figsize=(54,30))
-            for ax,k,label in zip(axes.ravel(),('E_total','E_spec','E_env','action_sd_0','action_sd_2','E_total'),
-                (r'$E_{\rm total}$',r'$E_{\rm spec}$',r'$E_{\rm env}$',r'Action SD: $\varepsilon_l$',r'Action SD: $f_{0,l}$',r'$E_{\rm total}$ (seeds)')):
-                for c in CONDITIONS:
-                    mat=np.array([[float(r[k]) for r in rows if (r['target'],r['condition'],int(r['seed']))==(t,c,s)] for s in SEEDS])
-                    x=np.arange(0,4097,128)
-                    if ax is axes[1,2]:
-                        for i,v in enumerate(mat):ax.plot(x,v,color=COLORS[c],marker=('o','s','^')[i],markersize=4,label=LABELS[c] if i==0 else None)
+            fig, ax = plt.subplots(figsize=(18, 15))
+            for condition in PLOT_CONDITIONS:
+                mat = np.array([seed_series(rows, target, condition, seed) for seed in SEEDS])
+                assert mat.shape == (3, 33) and np.isfinite(mat).all()
+                mean, sd = mat.mean(0), mat.std(0, ddof=1)
+                ax.plot(STEPS, mean, color=COLORS[condition], label=LABELS[condition])
+                ax.fill_between(STEPS, mean-sd, mean+sd, color=COLORS[condition],
+                                alpha=STD_ALPHA, linewidth=0)
+            ax.set(xlabel='Training trials', ylabel=ERROR_LABELS[0],
+                   xlim=(0, 4096), xticks=[0, 1024, 2048, 3072, 4096])
+            ax.legend()
+            assert [line.get_label() for line in ax.lines] == list(LABELS.values())
+            assert len(fig.axes) == 1 and all(len(line.get_xdata()) == 33 for line in ax.lines)
+            records.append(save(fig, stage, f'{target}_learning', 'learning', target=target,
+                                points=33, axes=1, metric='E_total', sample_sd_ddof=1,
+                                conditions=list(PLOT_CONDITIONS), labels=list(LABELS.values()),
+                                input_sha256=sha(OUT/'learning_curves.csv')))
+    return records
+
+
+def endpoint_plots(rows, stage):
+    records = []
+    x = np.arange(len(TARGETS))
+    lookup = {(r['condition'], r['target'], int(r['seed']), r['role']): r for r in rows}
+    for role in ('final', 'selected'):
+        with context():
+            fig, axes = plt.subplots(1, 3, figsize=(48, 16))
+            for ax, key, label in zip(axes, ERROR_METRICS, ERROR_LABELS):
+                for condition in PLOT_CONDITIONS:
+                    mat = np.array([[float(lookup[condition, t, seed, role][key])
+                                     for t in TARGETS] for seed in SEEDS])
+                    assert mat.shape == (3, 8) and np.isfinite(mat).all()
+                    mean, sd = mat.mean(0), mat.std(0, ddof=1)
+                    ax.plot(x, mean, color=COLORS[condition], label=LABELS[condition])
+                    ax.fill_between(x, mean-sd, mean+sd, color=COLORS[condition],
+                                    alpha=STD_ALPHA, linewidth=0)
+                    for seed in SEEDS:
+                        ax.scatter(x+(seed-1)*.05, mat[seed], color=COLORS[condition],
+                                   marker=('o','s','^')[seed], s=65)
+                ax.set(xlabel='Target', ylabel=label, xticks=x, xticklabels=list(TARGETS))
+                ax.legend()
+                assert [line.get_label() for line in ax.lines] == list(LABELS.values())
+            records.append(save(fig, stage, f'{role}_errors', 'errors', role=role,
+                                metrics=list(ERROR_METRICS), conditions=list(PLOT_CONDITIONS),
+                                labels=list(LABELS.values()), sample_sd_ddof=1,
+                                input_sha256=sha(OUT/'endpoints.csv')))
+    return records
+
+
+def spec_key(record):
+    return record['target'], record['condition'], record['role']
+
+
+def existing_spectrograms():
+    """Access the original records read-only, including external SAC-E2 images."""
+    records = {}
+    for manifest in (OLD/'figures/manifest.json', FIG/'manifest.json', FIG/CURRENT_MANIFEST):
+        if not manifest.exists():
+            continue
+        for row in read(manifest):
+            if row['kind'] != 'spectrogram' or row['condition'] not in PLOT_CONDITIONS:
+                continue
+            key = spec_key(row)
+            if key in records:
+                assert records[key]['sha256'] == row['sha256']
+            records[key] = row
+    return records
+
+
+def figure_index(records):
+    specs = {spec_key(r): r for r in records if r['kind']=='spectrogram'}
+    def link(r, text):
+        return f'[{text}]({os.path.relpath(ROOT/r["path"], FIG)})'
+    lines = ['# MAP8・SAC/TD3/PPO比較図', '',
+        'SACはIssue #34のE2を指す。SACのスペクトログラム16枚は既存図への参照。'
+        'TD3/PPOの32枚も既存描画を使用する。学習曲線はE_totalの3seed平均±標本SD、全33評価点。',
+        '', '| Target | SAC Final | SAC Selected | TD3 Final | TD3 Selected | PPO Final | PPO Selected | E_total学習曲線 |',
+        '|---|---|---|---|---|---|---|---|']
+    for target in TARGETS:
+        cells = [target]
+        for condition in PLOT_CONDITIONS:
+            for role in ('final','selected'):
+                cells.append(link(specs[target,condition,role], role.capitalize()))
+        r = next(r for r in records if r['kind']=='learning' and r['target']==target)
+        cells.append(link(r, 'Learning'))
+        lines.append('| '+' | '.join(cells)+' |')
+    lines += ['', '誤差比較（E_total, E_spec, E_env）：', '']
+    lines.extend(f'- {link(r, Path(r["path"]).name)}' for r in records if r['kind']=='errors')
+    lines += ['', '[現行図のハッシュ・描画設定](current_manifest.json)。'
+              '計算完了時のmanifest.jsonは履歴として保持している。']
+    return '\n'.join(lines)+'\n'
+
+
+def all_figures(*, existing_only=False):
+    """Render only the registered publication set; preserve matching spectra."""
+    FIG.mkdir(parents=True, exist_ok=True)
+    known = existing_spectrograms()
+    records = []
+    with TemporaryDirectory(prefix='.render-', dir=FIG) as folder:
+        stage = Path(folder)
+        for target in TARGETS:
+            for condition in PLOT_CONDITIONS:
+                for role in ('final', 'selected'):
+                    key = target, condition, role
+                    if key in known:
+                        r = known[key]
+                        assert sha(ROOT/r['path']) == r['sha256']
+                        records.append(r)
                     else:
-                        mean=mat.mean(0);sd=mat.std(0,ddof=1)
-                        ax.plot(x,mean,color=COLORS[c],label=LABELS[c]);ax.fill_between(x,mean-sd,mean+sd,color=COLORS[c],alpha=STD_ALPHA)
-                ax.set(xlabel='Training trials',ylabel=label,xlim=(0,4096),xticks=[0,1024,2048,3072,4096]);ax.legend()
-            save(fig,f'{t}_learning','learning',target=t,points=33,sample_sd_ddof=1)
+                        if existing_only:
+                            raise FileNotFoundError(f'Retained spectrogram missing: {key}')
+                        assert condition in ('TD3','PPO')
+                        records.append(spectrogram(target, condition, role, stage))
+        records.extend(learning(csv_read(OUT/'learning_curves.csv'), stage))
+        records.extend(endpoint_plots(csv_read(OUT/'endpoints.csv'), stage))
+        assert len(records)==58 and sum(r['kind']=='spectrogram' for r in records)==48
+
+        # Publish only after every plot has passed canvas/image checks.
+        for r in records:
+            dest = ROOT/r['path']
+            source = stage/dest.name
+            if source.exists() and dest.parent == FIG:
+                assert sha(source)==r['sha256']
+                if not dest.exists() or sha(dest)!=r['sha256']:
+                    os.replace(source, dest)
+            assert sha(dest)==r['sha256']
+        write(FIG/CURRENT_MANIFEST, records)
+        (FIG/'README.md').write_text(figure_index(records))
+    return records
 
 
-def endpoint_plots(rows):
-    for role in ('final','selected'):
-        for keys,labels,name in [(('E_total','E_spec','E_env'),(r'$E_{\rm total}$',r'$E_{\rm spec}$',r'$E_{\rm env}$'),'errors'),
-            (('epsilon_l','ps','f0_l'),(r'$\varepsilon_l$ [model units]',r'$p_s$ [model units]',r'$f_{0,l}$ [coefficient]'),'controls')]:
-            with context():
-                fig,axes=plt.subplots(1,3,figsize=(48,16));x=np.arange(8)
-                for ax,k,label in zip(axes,keys,labels):
-                    if name=='controls':
-                        ax.plot(x,[TARGETS[t][{'epsilon_l':0,'ps':2,'f0_l':3}[k]] for t in TARGETS],color='#222222',label='Target')
-                    for c in CONDITIONS:
-                        mat=np.array([[float(next(r[k] for r in rows if (r['target'],r['condition'],int(r['seed']),r['role'])==(t,c,s,role))) for t in TARGETS] for s in SEEDS])
-                        mean=mat.mean(0);sd=mat.std(0,ddof=1)
-                        ax.plot(x,mean,color=COLORS[c],label=LABELS[c]);ax.fill_between(x,mean-sd,mean+sd,color=COLORS[c],alpha=STD_ALPHA)
-                        for s in SEEDS:ax.scatter(x+(s-1)*.05,mat[s],color=COLORS[c],marker=('o','s','^')[s],s=65)
-                    ax.set(xlabel='Target',ylabel=label,xticks=x,xticklabels=list(TARGETS));ax.legend()
-                save(fig,f'{role}_{name}',name,role=role)
-
-
-def feature_plots(rows):
-    for role in ('final','selected'):
-        with context():
-            fig,axes=plt.subplots(8,4,figsize=(64,76),sharey='col')
-            for i,t in enumerate(TARGETS):
-                for ax,key,label in zip(axes[i],('f0_Hz','SE','legacy_HNR_dB','SCI'),('F0 [Hz]','Spectral entropy','HNR [dB]','SCI')):
-                    for j,c in enumerate(('Target',*CONDITIONS)):
-                        group=[r for r in rows if r['target']==t and r['condition']==c and r['role']==('Target' if c=='Target' else role)]
-                        valid=[]
-                        for k,r in enumerate(group):
-                            if r[key]=='' or (key=='SE' and r['SE_zero_gate_flag']=='True'):
-                                ax.text(j,.03+.05*k,f'NA{r["seed"]}',transform=ax.get_xaxis_transform(),ha='center',fontsize=25)
-                            else:
-                                val=float(r[key]);valid.append(val)
-                                ax.scatter(j+(k-1)*.12 if c!='Target' else j,val,color=COLORS.get(c,'#222222'),s=100,marker=('o','s','^')[k])
-                        if len(valid)==3:ax.errorbar(j,np.mean(valid),yerr=np.std(valid,ddof=1),fmt='D',color=COLORS[c],capsize=6)
-                    ax.set(xlabel='Condition',ylabel=label,xticks=range(5),xticklabels=['Target',*[LABELS[c] for c in CONDITIONS]],xlim=(-.5,4.5))
-                    ax.text(.98,.98,t,ha='right',va='top',transform=ax.transAxes)
-            save(fig,f'{role}_features','features',role=role)
-
-
-def relative_and_distribution(rows):
-    for role in ('final','selected'):
-        with context():
-            fig,axes=plt.subplots(1,3,figsize=(48,16));x=np.arange(8)
-            for ax,key,label in zip(axes,('epsilon_l','ps','f0_l'),(r'$\varepsilon_l$ relative error [%]',r'$p_s$ relative error [%]',r'$f_{0,l}$ relative error [%]')):
-                ax.axhline(0,color='#222222',label='Truth')
-                for c in CONDITIONS:
-                    mat=np.array([[float(next(r[key+'_relative_error_pct'] for r in rows if (r['target'],r['condition'],int(r['seed']),r['role'])==(t,c,s,role))) for t in TARGETS] for s in SEEDS])
-                    m,sd=mat.mean(0),mat.std(0,ddof=1);ax.plot(x,m,color=COLORS[c],label=LABELS[c]);ax.fill_between(x,m-sd,m+sd,color=COLORS[c],alpha=STD_ALPHA)
-                    for i in SEEDS:ax.scatter(x+(i-1)*.06,mat[i],color=COLORS[c],marker=('o','s','^')[i],s=65)
-                ax.set(xlabel='Target',ylabel=label,xticks=x,xticklabels=list(TARGETS));ax.legend()
-            save(fig,f'{role}_relative_controls','relative_controls',role=role)
-    dist=csv_read(OUT/'force_distribution.csv')
-    with context():
-        fig,axes=plt.subplots(2,4,figsize=(56,28))
-        for ax,t in zip(axes.ravel(),TARGETS):
-            for c,offset in zip(CONDITIONS,(-.27,-.09,.09,.27)):
-                for s in SEEDS:
-                    for i,phase in enumerate(('trials_1_256','trials_257_2048','trials_2049_3072','trials_3073_4096')):
-                        r=next(r for r in dist if (r['condition'],r['target'],int(r['seed']),r['phase'])==(c,t,s,phase))
-                        x=i+offset+(s-1)*.035
-                        ax.plot([x,x],[float(r['q25'])/1000,float(r['q75'])/1000],color=COLORS[c],alpha=.55)
-                        ax.scatter(x,float(r['median'])/1000,marker=('o','s','^')[s],color=COLORS[c],s=80,label=LABELS[c] if i==s==0 else None)
-            ax.axhline(49,color='#222222',label='Truth');ax.set_yscale('log')
-            ax.set(xlabel='Training phase',ylabel=r'$f_{0,l}$ [$10^3$ coefficient]',xticks=range(4),xticklabels=['1–256','257–2048','2049–3072','3073–4096'])
-            ax.text(.98,.98,t,transform=ax.transAxes,ha='right',va='top');ax.legend()
-        save(fig,'force_distribution','distribution')
-
-
-def all_figures():
-    global MANIFEST
-    FIG.mkdir(parents=True,exist_ok=True)
-    MANIFEST=read(FIG/'manifest.json') if (FIG/'manifest.json').exists() else []
-    for r in read(OLD/'figures/manifest.json'):
-        if r['kind']=='spectrogram' and r['condition'] in ('D','E2'):
-            assert sha(ROOT/r['path'])==r['sha256']
-            record=dict(r,reused=True)
-            if not any(q['path']==record['path'] for q in MANIFEST):MANIFEST.append(record)
-    write(FIG/'manifest.json',MANIFEST)
-    for t in TARGETS:
-        for c in NEW:
-            for role in ('final','selected'):spectrogram(t,c,role)
-    learning(csv_read(OUT/'learning_curves.csv'))
-    rows=csv_read(OUT/'endpoints.csv')
-    endpoint_plots(rows);feature_plots(csv_read(OUT/'acoustic_features.csv'))
-    relative_and_distribution(rows)
-    lines=['# MAP8・SAC/TD3/PPO比較図','','SAC-D/E2の32枚は#33/#34からリンク利用。TD3/PPOの32枚は新規保存波形から作成。','']
-    lines.extend(f'- [{Path(r["path"]).name}]({os.path.relpath(ROOT/r["path"],FIG)})' for r in MANIFEST)
-    (FIG/'README.md').write_text('\n'.join(lines)+'\n')
+if __name__ == '__main__':
+    all_figures(existing_only=True)

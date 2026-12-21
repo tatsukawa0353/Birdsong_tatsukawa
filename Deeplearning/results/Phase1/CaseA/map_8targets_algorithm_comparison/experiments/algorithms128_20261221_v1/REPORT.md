@@ -98,8 +98,8 @@ T6/T8のサブハーモニクスとT7序盤過渡は各TargetのFinal/Selected�
 E2の実測時間はDから分岐した後半分である。全手法の比較は同じ論理候補数・評価点を基準とし、全run計算時間を直接同一視しない。TD3のランダム期間にもstock SB3の外部ノイズ処理を維持した。PPOの生行動/logprob/returnをrollout保存時に監査し、全評価は対応更新後に実行した。
 SACはこれまで多数の調整を行い、TD3/PPOは今回固定した設定。普遍的な手法優劣や要因の単独因果を示す比較ではない。GCRLへの移行判断は共通予算でのFinal精度、到達・保持、計算時間と今後の課題を踏まえる。
 
-[全候補gzip](candidate_scores.csv.gz) / [圧縮監査](candidate_compression_audit.json) / [音響特徴量](acoustic_features.csv) / [図一覧](figures/README.md)
-[実行会計](execution.json) / [前検証](preflight/smoke_audit.json) / [再生監査](replay_audit.json) / [学習監査](training_audit.json) / [既存保護](protection_audit.json) / [容量監査](capacity_final.json) / [最終監査](final_audit.json)
+[全候補gzip](candidate_scores.csv.gz) / [圧縮監査](candidate_compression_audit.json) / [音響特徴量](acoustic_features.csv) / [現行比較図一覧](figures/README.md)
+[実行会計](execution.json) / [前検証](preflight/smoke_audit.json) / [再生監査](replay_audit.json) / [学習監査](training_audit.json) / [既存保護](protection_audit.json) / [容量監査](capacity_final.json) / [計算完了時の最終監査](final_audit.json)
 
 ## 重点Targetの実図確認（計算完了後）
 
@@ -108,3 +108,9 @@ SACはこれまで多数の調整を行い、TD3/PPOは今回固定した設定�
 - T8：TD3のseed0/1は短時間の中間周波数成分を再現したが、Targetほどの持続は見られず、seed2では顕著な誤差0.172062を示した。PPOは3seedとも実行行動(1,-1,-1)、誤差0.353905で、Targetに見られる序盤の中間成分が明瞭でなかった。SAC-E2にも持続時間の差が残る。
 
 以上は共通表示STFT（窓24.576ms、hop6.144ms）による定性的観察。厳密なサブハーモニクス発生/消失時刻の推定は行っていない。今回のTD3はT6で良好だが、全8音共通条件のFinal閾値達成数と平均誤差はSAC-E2が良好。PPOのclip境界への集中は実行結果の観察であり、それが唯一の原因であるとは断定しない。
+
+## 図の表示改訂（2026-12-22）
+
+比較図はSAC（SAC-E2）・TD3・PPOの3手法とし、SAC-Dは現行図索引から除外した。各TargetのFinal/Selectedスペクトログラム48枚（SAC16枚は既存E2への参照）、E_total単独の学習曲線8枚、Final/Selected誤差比較2枚を保持した。学習曲線は33評価点すべての3seed平均±標本SD。誤差図はE_total、E_spec、E_envを維持して3手法を表示する。
+
+不要な制御・特徴量・相対制御・探索分布図7枚は削除済み。集計CSV、学習モデル、音声、元の評価値は保持した。計算当時の図manifest・最終監査・ソースsnapshotは履歴の原本であり、改訂後の図は[現行図索引](figures/README.md) / [現行図manifest](figures/current_manifest.json) / [削除・置換記録](maintenance/20261222_figures/change_manifest.json) / [表示改訂監査](maintenance/20261222_figures/audit.json)を参照。追加学習・物理計算・音響誤差再計算は0。

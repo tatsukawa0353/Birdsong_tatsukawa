@@ -1,85 +1,21 @@
 # MAP8・SAC/TD3/PPO比較図
 
-SAC-D/E2の32枚は#33/#34からリンク利用。TD3/PPOの32枚は新規保存波形から作成。
+SACはIssue #34のE2を指す。SACのスペクトログラム16枚は既存図への参照。TD3/PPOの32枚も既存描画を使用する。学習曲線はE_totalの3seed平均±標本SD、全33評価点。
 
-- [T1_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T1_D_final_spectrogram.png)
-- [T1_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T1_D_selected_spectrogram.png)
-- [T2_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T2_D_final_spectrogram.png)
-- [T2_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T2_D_selected_spectrogram.png)
-- [T3_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T3_D_final_spectrogram.png)
-- [T3_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T3_D_selected_spectrogram.png)
-- [T4_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T4_D_final_spectrogram.png)
-- [T4_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T4_D_selected_spectrogram.png)
-- [T5_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T5_D_final_spectrogram.png)
-- [T5_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T5_D_selected_spectrogram.png)
-- [T6_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T6_D_final_spectrogram.png)
-- [T6_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T6_D_selected_spectrogram.png)
-- [T7_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T7_D_final_spectrogram.png)
-- [T7_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T7_D_selected_spectrogram.png)
-- [T8_D_final_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T8_D_final_spectrogram.png)
-- [T8_D_selected_spectrogram.png](../../../../map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/figures/T8_D_selected_spectrogram.png)
-- [T1_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T1_E2_final_spectrogram.png)
-- [T1_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T1_E2_selected_spectrogram.png)
-- [T2_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T2_E2_final_spectrogram.png)
-- [T2_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T2_E2_selected_spectrogram.png)
-- [T3_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T3_E2_final_spectrogram.png)
-- [T3_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T3_E2_selected_spectrogram.png)
-- [T4_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T4_E2_final_spectrogram.png)
-- [T4_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T4_E2_selected_spectrogram.png)
-- [T5_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T5_E2_final_spectrogram.png)
-- [T5_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T5_E2_selected_spectrogram.png)
-- [T6_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T6_E2_final_spectrogram.png)
-- [T6_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T6_E2_selected_spectrogram.png)
-- [T7_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T7_E2_final_spectrogram.png)
-- [T7_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T7_E2_selected_spectrogram.png)
-- [T8_E2_final_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T8_E2_final_spectrogram.png)
-- [T8_E2_selected_spectrogram.png](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T8_E2_selected_spectrogram.png)
-- [T1_TD3_final_spectrogram.png](T1_TD3_final_spectrogram.png)
-- [T1_TD3_selected_spectrogram.png](T1_TD3_selected_spectrogram.png)
-- [T1_PPO_final_spectrogram.png](T1_PPO_final_spectrogram.png)
-- [T1_PPO_selected_spectrogram.png](T1_PPO_selected_spectrogram.png)
-- [T2_TD3_final_spectrogram.png](T2_TD3_final_spectrogram.png)
-- [T2_TD3_selected_spectrogram.png](T2_TD3_selected_spectrogram.png)
-- [T2_PPO_final_spectrogram.png](T2_PPO_final_spectrogram.png)
-- [T2_PPO_selected_spectrogram.png](T2_PPO_selected_spectrogram.png)
-- [T3_TD3_final_spectrogram.png](T3_TD3_final_spectrogram.png)
-- [T3_TD3_selected_spectrogram.png](T3_TD3_selected_spectrogram.png)
-- [T3_PPO_final_spectrogram.png](T3_PPO_final_spectrogram.png)
-- [T3_PPO_selected_spectrogram.png](T3_PPO_selected_spectrogram.png)
-- [T4_TD3_final_spectrogram.png](T4_TD3_final_spectrogram.png)
-- [T4_TD3_selected_spectrogram.png](T4_TD3_selected_spectrogram.png)
-- [T4_PPO_final_spectrogram.png](T4_PPO_final_spectrogram.png)
-- [T4_PPO_selected_spectrogram.png](T4_PPO_selected_spectrogram.png)
-- [T5_TD3_final_spectrogram.png](T5_TD3_final_spectrogram.png)
-- [T5_TD3_selected_spectrogram.png](T5_TD3_selected_spectrogram.png)
-- [T5_PPO_final_spectrogram.png](T5_PPO_final_spectrogram.png)
-- [T5_PPO_selected_spectrogram.png](T5_PPO_selected_spectrogram.png)
-- [T6_TD3_final_spectrogram.png](T6_TD3_final_spectrogram.png)
-- [T6_TD3_selected_spectrogram.png](T6_TD3_selected_spectrogram.png)
-- [T6_PPO_final_spectrogram.png](T6_PPO_final_spectrogram.png)
-- [T6_PPO_selected_spectrogram.png](T6_PPO_selected_spectrogram.png)
-- [T7_TD3_final_spectrogram.png](T7_TD3_final_spectrogram.png)
-- [T7_TD3_selected_spectrogram.png](T7_TD3_selected_spectrogram.png)
-- [T7_PPO_final_spectrogram.png](T7_PPO_final_spectrogram.png)
-- [T7_PPO_selected_spectrogram.png](T7_PPO_selected_spectrogram.png)
-- [T8_TD3_final_spectrogram.png](T8_TD3_final_spectrogram.png)
-- [T8_TD3_selected_spectrogram.png](T8_TD3_selected_spectrogram.png)
-- [T8_PPO_final_spectrogram.png](T8_PPO_final_spectrogram.png)
-- [T8_PPO_selected_spectrogram.png](T8_PPO_selected_spectrogram.png)
-- [T1_learning.png](T1_learning.png)
-- [T2_learning.png](T2_learning.png)
-- [T3_learning.png](T3_learning.png)
-- [T4_learning.png](T4_learning.png)
-- [T5_learning.png](T5_learning.png)
-- [T6_learning.png](T6_learning.png)
-- [T7_learning.png](T7_learning.png)
-- [T8_learning.png](T8_learning.png)
+| Target | SAC Final | SAC Selected | TD3 Final | TD3 Selected | PPO Final | PPO Selected | E_total学習曲線 |
+|---|---|---|---|---|---|---|---|
+| T1 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T1_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T1_E2_selected_spectrogram.png) | [Final](T1_TD3_final_spectrogram.png) | [Selected](T1_TD3_selected_spectrogram.png) | [Final](T1_PPO_final_spectrogram.png) | [Selected](T1_PPO_selected_spectrogram.png) | [Learning](T1_learning.png) |
+| T2 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T2_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T2_E2_selected_spectrogram.png) | [Final](T2_TD3_final_spectrogram.png) | [Selected](T2_TD3_selected_spectrogram.png) | [Final](T2_PPO_final_spectrogram.png) | [Selected](T2_PPO_selected_spectrogram.png) | [Learning](T2_learning.png) |
+| T3 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T3_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T3_E2_selected_spectrogram.png) | [Final](T3_TD3_final_spectrogram.png) | [Selected](T3_TD3_selected_spectrogram.png) | [Final](T3_PPO_final_spectrogram.png) | [Selected](T3_PPO_selected_spectrogram.png) | [Learning](T3_learning.png) |
+| T4 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T4_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T4_E2_selected_spectrogram.png) | [Final](T4_TD3_final_spectrogram.png) | [Selected](T4_TD3_selected_spectrogram.png) | [Final](T4_PPO_final_spectrogram.png) | [Selected](T4_PPO_selected_spectrogram.png) | [Learning](T4_learning.png) |
+| T5 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T5_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T5_E2_selected_spectrogram.png) | [Final](T5_TD3_final_spectrogram.png) | [Selected](T5_TD3_selected_spectrogram.png) | [Final](T5_PPO_final_spectrogram.png) | [Selected](T5_PPO_selected_spectrogram.png) | [Learning](T5_learning.png) |
+| T6 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T6_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T6_E2_selected_spectrogram.png) | [Final](T6_TD3_final_spectrogram.png) | [Selected](T6_TD3_selected_spectrogram.png) | [Final](T6_PPO_final_spectrogram.png) | [Selected](T6_PPO_selected_spectrogram.png) | [Learning](T6_learning.png) |
+| T7 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T7_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T7_E2_selected_spectrogram.png) | [Final](T7_TD3_final_spectrogram.png) | [Selected](T7_TD3_selected_spectrogram.png) | [Final](T7_PPO_final_spectrogram.png) | [Selected](T7_PPO_selected_spectrogram.png) | [Learning](T7_learning.png) |
+| T8 | [Final](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T8_E2_final_spectrogram.png) | [Selected](../../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/figures/T8_E2_selected_spectrogram.png) | [Final](T8_TD3_final_spectrogram.png) | [Selected](T8_TD3_selected_spectrogram.png) | [Final](T8_PPO_final_spectrogram.png) | [Selected](T8_PPO_selected_spectrogram.png) | [Learning](T8_learning.png) |
+
+誤差比較（E_total, E_spec, E_env）：
+
 - [final_errors.png](final_errors.png)
-- [final_controls.png](final_controls.png)
 - [selected_errors.png](selected_errors.png)
-- [selected_controls.png](selected_controls.png)
-- [final_features.png](final_features.png)
-- [selected_features.png](selected_features.png)
-- [final_relative_controls.png](final_relative_controls.png)
-- [selected_relative_controls.png](selected_relative_controls.png)
-- [force_distribution.png](force_distribution.png)
+
+[現行図のハッシュ・描画設定](current_manifest.json)。計算完了時のmanifest.jsonは履歴として保持している。
