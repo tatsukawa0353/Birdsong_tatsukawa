@@ -1,0 +1,963 @@
+{
+  "status": "complete",
+  "condition": "L1",
+  "target": "T1",
+  "seed": 2,
+  "step": 4096,
+  "points": {
+    "4096": {
+      "final": {
+        "episodes": 4096,
+        "acoustic_error": 0.24084793990765427,
+        "acoustic_components": {
+          "log_spectral": 0.2256314876633359,
+          "envelope": 0.015216452244318356,
+          "total": 0.24084793990765427,
+          "target_silent": false,
+          "generated_silent": false
+        },
+        "failed": false,
+        "numerical_failure": false,
+        "generated_silent": false,
+        "negative_return": 0.17302772880858153,
+        "weighted_loss": 0.17302772880858153,
+        "sustained_voiced": true,
+        "late_ac_rms_over_target_peak": 0.3517439310408761,
+        "parameter_nrmse": 0.052806195339769955,
+        "normalized_parameter_error": [
+          0.08876465916633607,
+          0.0,
+          -0.022012476126352945,
+          0.0013300288180177274,
+          0.0
+        ],
+        "applied_action": [
+          -0.7424706816673279,
+          -0.9106916189193726,
+          -0.828774094581604
+        ],
+        "applied_controls": [
+          28219116.4791584,
+          35000000.0,
+          2566981.2858104706,
+          62235.116768094405,
+          49000.0
+        ],
+        "J_lambda": 0.17302772880858153,
+        "spectral_coefficient": 0.75,
+        "envelope_coefficient": 0.25,
+        "reward_definition": "Issue33 factorial objective",
+        "J0": 0.17302772880858153,
+        "J_beta": 0.17302772880858153,
+        "P_voice": 0,
+        "J": 0.17302772880858153,
+        "target_voiced": true,
+        "actions": [
+          [
+            -0.7424706816673279,
+            -0.9106916189193726,
+            -0.828774094581604
+          ]
+        ],
+        "physical_controls": [
+          28219116.4791584,
+          35000000.0,
+          2566981.2858104706,
+          62235.116768094405,
+          49000.0
+        ],
+        "gradient_updates": 3840,
+        "policy_statistics": {
+          "alpha": 0.020666126161813736,
+          "latent_mean": [
+            -0.9559628963470459,
+            -1.5315624475479126,
+            -1.184208631515503
+          ],
+          "latent_log_std": [
+            -0.4335874915122986,
+            -0.7326917052268982,
+            -0.8257775902748108
+          ],
+          "latent_std": [
+            0.6481795907020569,
+            0.4806135892868042,
+            0.437894344329834
+          ],
+          "normalized_action_std_mc": [
+            0.3510318994522095,
+            0.12147090584039688,
+            0.17484337091445923
+          ],
+          "squashed_entropy_mc": -1.7762134075164795,
+          "entropy_mc_se": 0.02626248449087143,
+          "gaussian_entropy": 2.264758825302124,
+          "deterministic_action": [
+            -0.7424706816673279,
+            -0.9106916189193726,
+            -0.828774094581604
+          ],
+          "entropy_samples": 4096,
+          "entropy_seed": 220026
+        },
+        "effective_schedule": {
+          "target_entropy": -3.0,
+          "actor_lr": 0.0001,
+          "critic_lr": 0.0003,
+          "entropy_lr": 0.0003
+        },
+        "learner_before": {
+          "policy_sha256": "bfe6b55534deddb0c35b65e6df14ff4232f9c113246507b9c22c5111cab3c116",
+          "num_timesteps": 4096,
+          "gradient_updates": 3840,
+          "optimizer_sha256": "eb432c0aff4c249201642c4271ad70f6046ffbadcf7d840b40ce7bcacec3b0aa",
+          "rng_sha256": "31a60e4a07b5a495f58dac6777224f91983f3dca07e0c5e57c3af5b35ea71ffe",
+          "replay_buffer": {
+            "pos": 4096,
+            "full": false,
+            "size": 4096,
+            "content_sha256": "e04062a402c72b591940ca5e583ff55d8495d9a435f30e30e082759a6a011b87"
+          },
+          "entropy_sha256": "703c8365704af05a64a567914294881fbe794915529ae760049913710016ae95",
+          "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+          "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+          "cuda_rng_sha256": null
+        },
+        "learner_after": {
+          "policy_sha256": "bfe6b55534deddb0c35b65e6df14ff4232f9c113246507b9c22c5111cab3c116",
+          "num_timesteps": 4096,
+          "gradient_updates": 3840,
+          "optimizer_sha256": "eb432c0aff4c249201642c4271ad70f6046ffbadcf7d840b40ce7bcacec3b0aa",
+          "rng_sha256": "31a60e4a07b5a495f58dac6777224f91983f3dca07e0c5e57c3af5b35ea71ffe",
+          "replay_buffer": {
+            "pos": 4096,
+            "full": false,
+            "size": 4096,
+            "content_sha256": "e04062a402c72b591940ca5e583ff55d8495d9a435f30e30e082759a6a011b87"
+          },
+          "entropy_sha256": "703c8365704af05a64a567914294881fbe794915529ae760049913710016ae95",
+          "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+          "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+          "cuda_rng_sha256": null
+        }
+      },
+      "selected": {
+        "episodes": 2176,
+        "acoustic_error": 0.0615519588222429,
+        "acoustic_components": {
+          "log_spectral": 0.008034776269997022,
+          "envelope": 0.05351718255224588,
+          "total": 0.0615519588222429,
+          "target_silent": false,
+          "generated_silent": false
+        },
+        "failed": false,
+        "numerical_failure": false,
+        "generated_silent": false,
+        "negative_return": 0.019405377840559235,
+        "weighted_loss": 0.019405377840559235,
+        "sustained_voiced": true,
+        "late_ac_rms_over_target_peak": 0.3121206868791005,
+        "parameter_nrmse": 0.026257258746660458,
+        "normalized_parameter_error": [
+          -0.012988784313201905,
+          0.0,
+          -0.04358199636141459,
+          0.0004816491316269331,
+          0.0
+        ],
+        "applied_action": [
+          -0.9459775686264038,
+          -0.9538306593894958,
+          -0.9331700801849365
+        ],
+        "applied_controls": [
+          25675280.392169952,
+          35000000.0,
+          2534627.005457878,
+          53792.89050881961,
+          49000.0
+        ],
+        "J_lambda": 0.019405377840559235,
+        "spectral_coefficient": 0.75,
+        "envelope_coefficient": 0.25,
+        "reward_definition": "Issue33 factorial objective",
+        "J0": 0.019405377840559235,
+        "J_beta": 0.019405377840559235,
+        "P_voice": 0,
+        "J": 0.019405377840559235,
+        "target_voiced": true,
+        "actions": [
+          [
+            -0.9459775686264038,
+            -0.9538306593894958,
+            -0.9331700801849365
+          ]
+        ],
+        "physical_controls": [
+          25675280.392169952,
+          35000000.0,
+          2534627.005457878,
+          53792.89050881961,
+          49000.0
+        ],
+        "gradient_updates": 1920,
+        "policy_statistics": {
+          "alpha": 0.01466089766472578,
+          "latent_mean": [
+            -1.792060136795044,
+            -1.8726156949996948,
+            -1.682382583618164
+          ],
+          "latent_log_std": [
+            -0.7439488768577576,
+            -0.7695754766464233,
+            -0.9259286522865295
+          ],
+          "latent_std": [
+            0.4752335548400879,
+            0.4632096588611603,
+            0.39616334438323975
+          ],
+          "normalized_action_std_mc": [
+            0.08455406129360199,
+            0.0672210156917572,
+            0.07386673986911774
+          ],
+          "squashed_entropy_mc": -4.953701972961426,
+          "entropy_mc_se": 0.02898918092250824,
+          "gaussian_entropy": 1.8173625469207764,
+          "deterministic_action": [
+            -0.9459775686264038,
+            -0.9538306593894958,
+            -0.9331700801849365
+          ],
+          "entropy_samples": 4096,
+          "entropy_seed": 220026
+        },
+        "effective_schedule": {
+          "target_entropy": -3.0,
+          "actor_lr": 0.00027499999999999996,
+          "critic_lr": 0.0003,
+          "entropy_lr": 0.0003
+        },
+        "learner_before": {
+          "policy_sha256": "daeb53a385e74002de9bc1b88b9c8b181b37b8e5fbc2af8ed65f21456b0883e3",
+          "num_timesteps": 2176,
+          "gradient_updates": 1920,
+          "optimizer_sha256": "c5d0a4b03d9e1e6cd3a78198d46f0fda7d5c27de62f1be41707bc23108d057e6",
+          "rng_sha256": "dba71a0a0f0a17bf81c4f67507400ac13d46c0b41508e13d5f1ac40fecacee3f",
+          "replay_buffer": {
+            "pos": 2176,
+            "full": false,
+            "size": 2176,
+            "content_sha256": "7764144319c66ad87650cdb5f58c52833a6ef008b553ef399f828b52c23d2b6c"
+          },
+          "entropy_sha256": "ce134bd28f4036a26419d6fa571636bf02cebf9387c0e71911d5f8ac84cc6ae3",
+          "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+          "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+          "cuda_rng_sha256": null
+        },
+        "learner_after": {
+          "policy_sha256": "daeb53a385e74002de9bc1b88b9c8b181b37b8e5fbc2af8ed65f21456b0883e3",
+          "num_timesteps": 2176,
+          "gradient_updates": 1920,
+          "optimizer_sha256": "c5d0a4b03d9e1e6cd3a78198d46f0fda7d5c27de62f1be41707bc23108d057e6",
+          "rng_sha256": "dba71a0a0f0a17bf81c4f67507400ac13d46c0b41508e13d5f1ac40fecacee3f",
+          "replay_buffer": {
+            "pos": 2176,
+            "full": false,
+            "size": 2176,
+            "content_sha256": "7764144319c66ad87650cdb5f58c52833a6ef008b553ef399f828b52c23d2b6c"
+          },
+          "entropy_sha256": "ce134bd28f4036a26419d6fa571636bf02cebf9387c0e71911d5f8ac84cc6ae3",
+          "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+          "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+          "cuda_rng_sha256": null
+        }
+      },
+      "training_best_J": {
+        "episodes": 1055,
+        "acoustic_error": 0.005328041460807925,
+        "acoustic_components": {
+          "log_spectral": 0.0028532345991300347,
+          "envelope": 0.00247480686167789,
+          "total": 0.005328041460807925,
+          "target_silent": false,
+          "generated_silent": false
+        },
+        "weighted_loss": 0.0027586276647669984,
+        "failed": false,
+        "sustained_voiced": true,
+        "generated_silent": false,
+        "action": [
+          -0.903226375579834,
+          -0.8612928986549377,
+          -0.9693937301635742
+        ],
+        "physical_controls": [
+          26209670.305252075,
+          35000000.0,
+          2604030.3260087967,
+          51139.58025956255,
+          49000.0
+        ],
+        "reward": -0.0027586277574300766,
+        "alpha_before_update": 0.010184154845774174,
+        "J0": 0.0027586276647669984,
+        "J_beta": 0.0027586276647669984,
+        "P_voice": 0,
+        "initial_random": false
+      },
+      "training_best_E": {
+        "episodes": 1055,
+        "acoustic_error": 0.005328041460807925,
+        "acoustic_components": {
+          "log_spectral": 0.0028532345991300347,
+          "envelope": 0.00247480686167789,
+          "total": 0.005328041460807925,
+          "target_silent": false,
+          "generated_silent": false
+        },
+        "weighted_loss": 0.0027586276647669984,
+        "failed": false,
+        "sustained_voiced": true,
+        "generated_silent": false,
+        "action": [
+          -0.903226375579834,
+          -0.8612928986549377,
+          -0.9693937301635742
+        ],
+        "physical_controls": [
+          26209670.305252075,
+          35000000.0,
+          2604030.3260087967,
+          51139.58025956255,
+          49000.0
+        ],
+        "reward": -0.0027586277574300766,
+        "alpha_before_update": 0.010184154845774174,
+        "J0": 0.0027586276647669984,
+        "J_beta": 0.0027586276647669984,
+        "P_voice": 0,
+        "initial_random": false
+      }
+    }
+  },
+  "training": {
+    "episodes": 4096,
+    "decision_steps": 4096,
+    "native_blocks_attempted": 81920,
+    "native_blocks_completed": 81920,
+    "native_steps_attempted": 8192000000,
+    "native_steps_completed": 8192000000,
+    "integrated_s_attempted": 819.2,
+    "integrated_s_completed": 819.2,
+    "generated_audio_s": 819.2,
+    "failures": 0,
+    "silent_episodes": 0,
+    "nonvoiced_episodes": 142,
+    "wall_s": 443.5475341605488
+  },
+  "evaluation": {
+    "episodes": 33,
+    "decision_steps": 33,
+    "native_blocks_attempted": 660,
+    "native_blocks_completed": 660,
+    "native_steps_attempted": 66000000,
+    "native_steps_completed": 66000000,
+    "integrated_s_attempted": 6.6000000000000005,
+    "integrated_s_completed": 6.6000000000000005,
+    "generated_audio_s": 6.6000000000000005,
+    "failures": 0,
+    "silent_episodes": 0,
+    "nonvoiced_episodes": 0,
+    "wall_s": 3.4351681552361697
+  },
+  "independent_policy_evaluations": 33,
+  "optimizer_steps": {
+    "actor": 3840,
+    "critic": 3840,
+    "entropy": 3840
+  },
+  "replay_checks": 4096,
+  "numeric_training_metrics": {
+    "time/episodes": {
+      "count": 1024,
+      "minimum": 4.0,
+      "maximum": 4096.0
+    },
+    "rollout/ep_rew_mean": {
+      "count": 1024,
+      "minimum": -0.453157,
+      "maximum": -0.09248126000000001
+    },
+    "rollout/ep_len_mean": {
+      "count": 1024,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "time/fps": {
+      "count": 1024,
+      "minimum": 3.0,
+      "maximum": 4.0
+    },
+    "time/time_elapsed": {
+      "count": 1024,
+      "minimum": 0.0,
+      "maximum": 446.0
+    },
+    "time/total_timesteps": {
+      "count": 1024,
+      "minimum": 4.0,
+      "maximum": 4096.0
+    },
+    "train/learning_rate": {
+      "count": 3840,
+      "minimum": 0.0003,
+      "maximum": 0.0003
+    },
+    "train/n_updates": {
+      "count": 3840,
+      "minimum": 1.0,
+      "maximum": 3840.0
+    },
+    "train/ent_coef": {
+      "count": 3840,
+      "minimum": 0.00955537986010313,
+      "maximum": 0.0217694453895092
+    },
+    "train/actor_loss": {
+      "count": 3840,
+      "minimum": 0.022523727267980576,
+      "maximum": 0.4554733633995056
+    },
+    "train/critic_loss": {
+      "count": 3840,
+      "minimum": 0.00018909135542344302,
+      "maximum": 0.251095712184906
+    },
+    "train/ent_coef_loss": {
+      "count": 3840,
+      "minimum": -23.845928192138672,
+      "maximum": 14.309486389160156
+    }
+  },
+  "segments": [
+    {
+      "start": 2048,
+      "end": 4096,
+      "status": "complete",
+      "resumed": false,
+      "wall_s": 447.57440218585543,
+      "cpu_s": 447.273614845,
+      "training_sounds": 2048,
+      "graceful_sigterm": false
+    }
+  ],
+  "process_cpu_s": 447.2736069,
+  "artifact_wall_s": 0.5916998700704426,
+  "effective_hyperparameters": {
+    "policy": "SACPolicy",
+    "net_arch": [
+      128,
+      128
+    ],
+    "activation_fn": "ReLU",
+    "device": "cpu",
+    "seed": 2,
+    "torch_threads": 1,
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "batch_size": 32,
+    "buffer_size": 50000,
+    "learning_starts": 256,
+    "gradient_steps": 1,
+    "tau": 0.005,
+    "n_steps": 1,
+    "ent_coef": "auto_0.01",
+    "target_update_interval": 1,
+    "target_entropy": -3.0,
+    "use_sde": false,
+    "sde_sample_freq": -1,
+    "train_freq": {
+      "frequency": 1,
+      "unit": "step"
+    },
+    "initial_entropy_coefficient": 0.009999999776482582,
+    "optimizer_param_groups": {
+      "actor": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null
+        }
+      ],
+      "critic": [
+        {
+          "lr": 0.0003,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null
+        }
+      ]
+    }
+  },
+  "network_geometry": {
+    "actor": [
+      [
+        8,
+        128
+      ],
+      [
+        128,
+        128
+      ]
+    ],
+    "Q1": [
+      [
+        11,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "Q2": [
+      [
+        11,
+        128
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "critic_targets": [
+      [
+        [
+          11,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          1
+        ]
+      ],
+      [
+        [
+          11,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          1
+        ]
+      ]
+    ],
+    "actor_parameters": 18438,
+    "critic_parameters": 36354
+  },
+  "source_sha256": {
+    "issue32_data.py": "ee04b6b18cd5130845ad34e77a599c36fbaed139574985d43b953c51b68790e5",
+    "issue32_training.py": "8009868c2d192aabcc87f78ee7ecdf483ebfeb340e5b2c1d3edb838056064af6",
+    "issue32_prepare.py": "188bf5f995dff8145496cc63c035053903fb5001a2f36634657fcc7e17d9c94b",
+    "issue32_diagnostics.py": "a6d5215532e0794ce3cb386f15fc3dc04892c4f9c21f7cca39716e1b9f7c4f2e",
+    "issue32_run.py": "28cc9d0bb8182c3d16830aaa1f0f01d7f646085feec2bfb91e2b69f05365db93",
+    "tests/test_issue32.py": "bfcd20a846accc519d8ecade6afc49d70f37854ac053201198e7c90b9f1917b0",
+    "issue30_data.py": "1b9bf5791f9a60cc699fe9c328934fcc02d6035350b38b804141376a704d812f",
+    "issue30_env.py": "1e3dbf9e749b1c018bf1d34ad4ca781859315a5156ffb09434a7e29a515307d3",
+    "issue30_training.py": "e15da1f44d910f9b0d5adad86d3766ceac8618401ac4b5467f3c53425ca90eec",
+    "issue30_prepare.py": "fbb5356aa3af36dc532cfdb49a2022eff4bbc09e6c61e69f984fb591ab63e7b1",
+    "tests/test_issue30.py": "f76a36654868048f2c1911e4b923b1a33f7f6326c18746d45b4853cdd54ef627",
+    "issue22_data.py": "56b7e9cd1f8a0bf21c700cf31f6eeaa9100eb06187333483e6749be3deb8ab6e",
+    "issue21_training.py": "8503ca9b626704e577f67abc505b14a90889879c843751c74fe37f6121e2b921",
+    "issue19_data.py": "feb0edf1b0f425480791eb29289b035122a82886545de682c13136c1a4945668",
+    "issue18_domain_env.py": "978ff51f264af952c91942ada0a0b24b4d2a9a15a52a43ff8955b28744870042",
+    "constant020_env.py": "bfee6852ef2c5c6e142eab768beafe835ae1f7fa5c8afe7541346fea012337e6",
+    "model.py": "478e9a34dfe5ff5cbb1d07212f5f1f8342f09303667c695fbd40531fca9614ef",
+    "model_env.py": "5b2457e9b4d179bdd9d0cb8ceac9a0ec6d6c6c95060cfd26ce59ee0621650636",
+    "native/model.cpp": "0a7688ed58d0a3f487585347f8972586af156e16b794f77da2deab36513075b5",
+    "acoustics.py": "bc330d6229cbdb523728bc5cc1291d59abda76c24ce596402de270230c1d7bf5",
+    "issue14.py": "fee86681561d455332c2af095433e2354e5b0658c9d1bf05850232a23e099235",
+    "result_paths.py": "9c6580392feb4a8c58df8860b719c522d89f73911139d71588a483f11c719fc7",
+    "issue31_training.py": "9e36701013a4bacfff4bb1775595cb49bf026bfb72ab6d019378882598dacc9c",
+    "issue31_data.py": "77c821712350d86c4a0b6ce0c325a5ba60f7fcb8a0c38136bfe46e03b5d28ea8",
+    "issue24_data.py": "04da178cdd15d72f5c3ca84fe2c405632946c33fd641b8d9cd7f4bba95d104d4",
+    "issue33_data.py": "cf1d354287d449deebe6f6b05780faa61d55a897bbe67168eac7f27682cbc8f8",
+    "issue33_training.py": "f117b25684af6064e2ba4900ec574625c1591ad3e6df5d0488b4940306995900",
+    "issue33_prepare.py": "e0febd12a75255c28094f4146b4b6fec3fb9491df4119b066c106b33891a7c3b",
+    "issue33_analysis.py": "fb73797144336cd93a52a9b34dcc2232b4d80e17a24624b667e9022718227d34",
+    "issue33_figures.py": "4417077be4f29ee638e60b9b6401ed62b5fe0cc67291e5d95d2f7460d69cd5ac",
+    "issue33_run.py": "b3d7c8b25e9459f0bee95262a9c5b14243f6dbb56f6098d9069ddd6059650e79",
+    "issue30_features.py": "b7fa7a37f3e141fcfbb3a2f9480d3fd3419bf5d1fc9024d806b252b40355d743",
+    "issue30_analysis.py": "e6d8364cec9bbdb9a88148f43f454fb8f72d93a4aa9481049421949ffdf21975",
+    "issue32_analysis.py": "85483998bde6c4dc48e94a7edf771220bf5d36843698a05418fc60d209ca4abb",
+    "issue31_figures.py": "fdf6d48e7d895b0775671d75e5d5488cf81f439bc686ea8b7f885f3c523d27c7",
+    "issue31_spectrograms.py": "5a4366ffc7573d73133edb54eae18c0d8909d22b4e4869e1eceeb2491840e167",
+    "plot_style.py": "561c898d745f9430932874bb07a3a63a841f6a601b9cfc3eac51d927b34443e9",
+    "acoustic_views.py": "ded7bbafd2fbf4556b2148df400a1a2544e2a45ec03702421d22025719d8bb64",
+    "issue34_data.py": "d7f6c395861b4d7346bcc6871d5643933f4ca2f857cf859a8dd2dcaad5521bc5",
+    "issue34_training.py": "5b4bf304574b040066d1c9ba54c4c7d7fb301e4ddbf8c392556ba250987d855a",
+    "issue34_prepare.py": "be37e2319d0dd438d086d1bede30d550a21a71c2fe6bc286fb571f0668b61dcd",
+    "issue34_analysis.py": "e8592675cc8098f6241055c4c180e64544b9850f4c250e969f58034df8ad938c",
+    "issue34_figures.py": "b98603598c14410511aa3df32c268f1e2fc10d45bf9ee4eece44e6eb82c28d7c",
+    "issue34_run.py": "9b859606ec22c431bcbaf2cdd41b2c2c8ae2f5913218592f30f2bd43cdcbfaf8"
+  },
+  "target_sha256": "07931363f6fe6dcd62d1c2bf0f397d90bf6eb0b3098b7e3ea73ad2b01dd1a11a",
+  "smoke": false,
+  "failure": null,
+  "prefix": {
+    "path": "results/Phase1/CaseA/map_8targets_action_mapping_voicing/experiments/mapping_voice_20261219_v1/runs/D/T1/seed_2/restart/state_02048.pt",
+    "sha256": "fc48114536008975f6e58b1e9c69d64b5e7139c0d5a3a9865c8bac008375fb5d",
+    "signature": {
+      "policy_sha256": "87577f3ad262614c301faaf8a7515b27fbf9ab938e594c4bcba607a3b236e50a",
+      "num_timesteps": 2048,
+      "gradient_updates": 1792,
+      "optimizer_sha256": "f89d485abfa555480a96a732dd610e98f0b1d1af5f146fb47bad8f82cfc9af0e",
+      "rng_sha256": "d1b6f4270585e7ab67cf6102f32b81f6925be5ed257f9cdf8bd6a292b284f3f1",
+      "replay_buffer": {
+        "pos": 2048,
+        "full": false,
+        "size": 2048,
+        "content_sha256": "72bb5842ad94c5c96bd79ff24732a9475eeee8dd5c2e19830427ff9f919569dc"
+      },
+      "entropy_sha256": "b5a740043907a6530b824b747d3cfa06c2e9c28dd56ac944ac7f9b74d59e20f1",
+      "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+      "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+      "cuda_rng_sha256": null
+    },
+    "training_candidates": 2048,
+    "independent_evaluations": 17,
+    "native_steps": 4130000000
+  },
+  "new_training_candidates": 2048,
+  "new_evaluations": 16,
+  "new_native_steps": 4128000000,
+  "final": {
+    "episodes": 4096,
+    "acoustic_error": 0.24084793990765427,
+    "acoustic_components": {
+      "log_spectral": 0.2256314876633359,
+      "envelope": 0.015216452244318356,
+      "total": 0.24084793990765427,
+      "target_silent": false,
+      "generated_silent": false
+    },
+    "failed": false,
+    "numerical_failure": false,
+    "generated_silent": false,
+    "negative_return": 0.17302772880858153,
+    "weighted_loss": 0.17302772880858153,
+    "sustained_voiced": true,
+    "late_ac_rms_over_target_peak": 0.3517439310408761,
+    "parameter_nrmse": 0.052806195339769955,
+    "normalized_parameter_error": [
+      0.08876465916633607,
+      0.0,
+      -0.022012476126352945,
+      0.0013300288180177274,
+      0.0
+    ],
+    "applied_action": [
+      -0.7424706816673279,
+      -0.9106916189193726,
+      -0.828774094581604
+    ],
+    "applied_controls": [
+      28219116.4791584,
+      35000000.0,
+      2566981.2858104706,
+      62235.116768094405,
+      49000.0
+    ],
+    "J_lambda": 0.17302772880858153,
+    "spectral_coefficient": 0.75,
+    "envelope_coefficient": 0.25,
+    "reward_definition": "Issue33 factorial objective",
+    "J0": 0.17302772880858153,
+    "J_beta": 0.17302772880858153,
+    "P_voice": 0,
+    "J": 0.17302772880858153,
+    "target_voiced": true,
+    "actions": [
+      [
+        -0.7424706816673279,
+        -0.9106916189193726,
+        -0.828774094581604
+      ]
+    ],
+    "physical_controls": [
+      28219116.4791584,
+      35000000.0,
+      2566981.2858104706,
+      62235.116768094405,
+      49000.0
+    ],
+    "gradient_updates": 3840,
+    "policy_statistics": {
+      "alpha": 0.020666126161813736,
+      "latent_mean": [
+        -0.9559628963470459,
+        -1.5315624475479126,
+        -1.184208631515503
+      ],
+      "latent_log_std": [
+        -0.4335874915122986,
+        -0.7326917052268982,
+        -0.8257775902748108
+      ],
+      "latent_std": [
+        0.6481795907020569,
+        0.4806135892868042,
+        0.437894344329834
+      ],
+      "normalized_action_std_mc": [
+        0.3510318994522095,
+        0.12147090584039688,
+        0.17484337091445923
+      ],
+      "squashed_entropy_mc": -1.7762134075164795,
+      "entropy_mc_se": 0.02626248449087143,
+      "gaussian_entropy": 2.264758825302124,
+      "deterministic_action": [
+        -0.7424706816673279,
+        -0.9106916189193726,
+        -0.828774094581604
+      ],
+      "entropy_samples": 4096,
+      "entropy_seed": 220026
+    },
+    "effective_schedule": {
+      "target_entropy": -3.0,
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0003,
+      "entropy_lr": 0.0003
+    },
+    "learner_before": {
+      "policy_sha256": "bfe6b55534deddb0c35b65e6df14ff4232f9c113246507b9c22c5111cab3c116",
+      "num_timesteps": 4096,
+      "gradient_updates": 3840,
+      "optimizer_sha256": "eb432c0aff4c249201642c4271ad70f6046ffbadcf7d840b40ce7bcacec3b0aa",
+      "rng_sha256": "31a60e4a07b5a495f58dac6777224f91983f3dca07e0c5e57c3af5b35ea71ffe",
+      "replay_buffer": {
+        "pos": 4096,
+        "full": false,
+        "size": 4096,
+        "content_sha256": "e04062a402c72b591940ca5e583ff55d8495d9a435f30e30e082759a6a011b87"
+      },
+      "entropy_sha256": "703c8365704af05a64a567914294881fbe794915529ae760049913710016ae95",
+      "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+      "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+      "cuda_rng_sha256": null
+    },
+    "learner_after": {
+      "policy_sha256": "bfe6b55534deddb0c35b65e6df14ff4232f9c113246507b9c22c5111cab3c116",
+      "num_timesteps": 4096,
+      "gradient_updates": 3840,
+      "optimizer_sha256": "eb432c0aff4c249201642c4271ad70f6046ffbadcf7d840b40ce7bcacec3b0aa",
+      "rng_sha256": "31a60e4a07b5a495f58dac6777224f91983f3dca07e0c5e57c3af5b35ea71ffe",
+      "replay_buffer": {
+        "pos": 4096,
+        "full": false,
+        "size": 4096,
+        "content_sha256": "e04062a402c72b591940ca5e583ff55d8495d9a435f30e30e082759a6a011b87"
+      },
+      "entropy_sha256": "703c8365704af05a64a567914294881fbe794915529ae760049913710016ae95",
+      "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+      "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+      "cuda_rng_sha256": null
+    }
+  },
+  "selected": {
+    "episodes": 2176,
+    "acoustic_error": 0.0615519588222429,
+    "acoustic_components": {
+      "log_spectral": 0.008034776269997022,
+      "envelope": 0.05351718255224588,
+      "total": 0.0615519588222429,
+      "target_silent": false,
+      "generated_silent": false
+    },
+    "failed": false,
+    "numerical_failure": false,
+    "generated_silent": false,
+    "negative_return": 0.019405377840559235,
+    "weighted_loss": 0.019405377840559235,
+    "sustained_voiced": true,
+    "late_ac_rms_over_target_peak": 0.3121206868791005,
+    "parameter_nrmse": 0.026257258746660458,
+    "normalized_parameter_error": [
+      -0.012988784313201905,
+      0.0,
+      -0.04358199636141459,
+      0.0004816491316269331,
+      0.0
+    ],
+    "applied_action": [
+      -0.9459775686264038,
+      -0.9538306593894958,
+      -0.9331700801849365
+    ],
+    "applied_controls": [
+      25675280.392169952,
+      35000000.0,
+      2534627.005457878,
+      53792.89050881961,
+      49000.0
+    ],
+    "J_lambda": 0.019405377840559235,
+    "spectral_coefficient": 0.75,
+    "envelope_coefficient": 0.25,
+    "reward_definition": "Issue33 factorial objective",
+    "J0": 0.019405377840559235,
+    "J_beta": 0.019405377840559235,
+    "P_voice": 0,
+    "J": 0.019405377840559235,
+    "target_voiced": true,
+    "actions": [
+      [
+        -0.9459775686264038,
+        -0.9538306593894958,
+        -0.9331700801849365
+      ]
+    ],
+    "physical_controls": [
+      25675280.392169952,
+      35000000.0,
+      2534627.005457878,
+      53792.89050881961,
+      49000.0
+    ],
+    "gradient_updates": 1920,
+    "policy_statistics": {
+      "alpha": 0.01466089766472578,
+      "latent_mean": [
+        -1.792060136795044,
+        -1.8726156949996948,
+        -1.682382583618164
+      ],
+      "latent_log_std": [
+        -0.7439488768577576,
+        -0.7695754766464233,
+        -0.9259286522865295
+      ],
+      "latent_std": [
+        0.4752335548400879,
+        0.4632096588611603,
+        0.39616334438323975
+      ],
+      "normalized_action_std_mc": [
+        0.08455406129360199,
+        0.0672210156917572,
+        0.07386673986911774
+      ],
+      "squashed_entropy_mc": -4.953701972961426,
+      "entropy_mc_se": 0.02898918092250824,
+      "gaussian_entropy": 1.8173625469207764,
+      "deterministic_action": [
+        -0.9459775686264038,
+        -0.9538306593894958,
+        -0.9331700801849365
+      ],
+      "entropy_samples": 4096,
+      "entropy_seed": 220026
+    },
+    "effective_schedule": {
+      "target_entropy": -3.0,
+      "actor_lr": 0.00027499999999999996,
+      "critic_lr": 0.0003,
+      "entropy_lr": 0.0003
+    },
+    "learner_before": {
+      "policy_sha256": "daeb53a385e74002de9bc1b88b9c8b181b37b8e5fbc2af8ed65f21456b0883e3",
+      "num_timesteps": 2176,
+      "gradient_updates": 1920,
+      "optimizer_sha256": "c5d0a4b03d9e1e6cd3a78198d46f0fda7d5c27de62f1be41707bc23108d057e6",
+      "rng_sha256": "dba71a0a0f0a17bf81c4f67507400ac13d46c0b41508e13d5f1ac40fecacee3f",
+      "replay_buffer": {
+        "pos": 2176,
+        "full": false,
+        "size": 2176,
+        "content_sha256": "7764144319c66ad87650cdb5f58c52833a6ef008b553ef399f828b52c23d2b6c"
+      },
+      "entropy_sha256": "ce134bd28f4036a26419d6fa571636bf02cebf9387c0e71911d5f8ac84cc6ae3",
+      "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+      "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+      "cuda_rng_sha256": null
+    },
+    "learner_after": {
+      "policy_sha256": "daeb53a385e74002de9bc1b88b9c8b181b37b8e5fbc2af8ed65f21456b0883e3",
+      "num_timesteps": 2176,
+      "gradient_updates": 1920,
+      "optimizer_sha256": "c5d0a4b03d9e1e6cd3a78198d46f0fda7d5c27de62f1be41707bc23108d057e6",
+      "rng_sha256": "dba71a0a0f0a17bf81c4f67507400ac13d46c0b41508e13d5f1ac40fecacee3f",
+      "replay_buffer": {
+        "pos": 2176,
+        "full": false,
+        "size": 2176,
+        "content_sha256": "7764144319c66ad87650cdb5f58c52833a6ef008b553ef399f828b52c23d2b6c"
+      },
+      "entropy_sha256": "ce134bd28f4036a26419d6fa571636bf02cebf9387c0e71911d5f8ac84cc6ae3",
+      "action_rng_sha256": "8f55094534e92a0cd2ddaf04be32bfe4e7997afcb2aacd92065d17bb80961f1c",
+      "training_env_rng_sha256": "adccf48202fdab190a3224fe2ff3794765c8fea5a008f01ee34b8594aa9b474f",
+      "cuda_rng_sha256": null
+    }
+  },
+  "artifact_sha256": {
+    "config.json": "cb95b0e5aa73453cc86fa95d24d1bdf5a1745fe0165e0cc916bcc0265a3a57fd",
+    "prefix_audit.json": "503dbbcf3ac1bd2d59c78516287dd103ec2861e38138043d6fac2f263b5fdf50",
+    "curve.json.gz": "04a2822a47237bfee63fb54ce8b3e9fb69ecabbeed442e4ba9742172bd011996",
+    "training_trace.json.gz": "eb9f968d1190e7e5d37e7c04db9db6a869ca3ec563d045cb901ded78e111851d",
+    "progress.json": "6acb2ab20985d2e04c5bc7de93a371e30d46f00aa96f077764d5a46185e7423c",
+    "schedule_updates.json.gz": "96130aeadd8575da2df9c8893a0792aa25ee3d95bfceb09c907c3e16f4ef4528",
+    "restart/state_02048.pt": "f6e18f7f32b2db8fac7c30a541cc34479f0b0e6e91da21ac637456e1243976b2",
+    "restart/latest.json": "11041783a442238ab96ddcc22237b14ada0ea9b37c951abb2448c7dc199c296c",
+    "restart/state_03072.pt": "a0d1f89101bd67ffacddad19ae2338e6eae45345b808e2e5a19ce915a49d9e84",
+    "restart/state_04096_boundary_001.pt": "c10d323318c62d5e015471f0aa9508797a0728869b2b6406d66b0874a251129e",
+    "points/step_04096/final.npz": "b9c3a3827719896718f72a91c38877db323b87467ea6957fe6af7a0c176cac63",
+    "points/step_04096/selected.npz": "793895ecb83cc524d5a94b8f456ab14ec609f34692bf9cf39c5fff2e42bec17a",
+    "points/step_04096/training_best_J.npz": "672d0f3ad27d1a4f7f763a0a2681f7494745407ec69ae176b82b133052423f4a",
+    "points/step_04096/training_best_E.npz": "672d0f3ad27d1a4f7f763a0a2681f7494745407ec69ae176b82b133052423f4a",
+    "points/step_04096/final.pt": "f3fd1bfe3d0ea13b7e5de01836cf865b14a7cf4e0d6404206a653258f86a013f",
+    "points/step_04096/selected.pt": "681f12eb113a6a0f4d94ed540be394feed0825168d86c24aaf1287cc3320baa9",
+    "points/step_04096/metrics.json": "59acf9c04213eda118402f2cddf6099f3373acc7c13a73b628f28588bcc66cdf",
+    "points/step_04096/hashes.json": "0976806dae4cc8b13a1ff56a8f7c0e780ad983f793cfb14f15e0e5b5f207db0e"
+  }
+}

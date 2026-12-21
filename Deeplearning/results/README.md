@@ -42,3 +42,5 @@
 <!-- issue32:end -->
 
 2026-12-19 Issue #33：[MAP8音・行動写像と発声不一致比較](Phase1/CaseA/map_8targets_action_mapping_voicing/README.md)。72新規runと24既存run、保存データによるCritic診断・比較図・監査。
+
+2026-12-19 Issue #34：[MAP8音・学習後半の方策安定化](Phase1/CaseA/map_8targets_policy_stabilization/README.md)。Dの完全な2048試行状態を利用し、4条件96runを継続学習・比較。
