@@ -1,5 +1,7 @@
 # MAP8音・E2の開閉外力下限拡張
 
+**採用判断（2026-12-21）：E2-lowは不採用。Issue #34の条件E2を今後の基本条件とする。** [E2のREPORT](../../../map_8targets_policy_stabilization/experiments/stabilization_20261219_v1/REPORT.md)。
+
 [計画](PLAN.md) / [Issue本文](issue_snapshot.json) / [固定設定](manifest.json) / [再利用](reuse.json)
 
 E2（下限49000）の24runを読取専用で参照し、E2-low（下限40000）の24runを4096候補ずつ独立初期化した。新規学習98304候補、792独立評価。真値49000の対数写像行動は-1から-0.864513へ移動した。
@@ -127,5 +129,13 @@ Finalの対応seed比較で改善したrunは12/24。
 
 初期分布変化と境界位置変更は同一写像変更の二つの効果。真値が全Targetで同じ合成音・3seedの結果から一般的な因果や最適性を断定しない。この比較を単一音の最終追加検証とし、上記共通条件をGCRL移行の候補とする。追加スイープは実施していない。
 
-[全候補のlossless gzip CSV](candidate_scores.csv.gz) / [圧縮監査](candidate_compression_audit.json) / [学習・方策統計](learning_curves.csv) / [音響特徴量](acoustic_features.csv)
-[実行会計](execution.json) / [事前検証](preflight/smoke_audit.json) / [境界検証](preflight/physical_boundary_audit.json) / [モデル再生](replay_audit.json) / [学習監査](training_audit.json) / [既存保護](protection_audit.json) / [容量監査](capacity_final.json) / [最終監査](final_audit.json)
+全候補gzip CSVは容量整理により削除済み。[削除対象・元容量・SHA256](maintenance/20261221_cleanup/deletion_manifest.json) / [計算当時の圧縮監査](candidate_compression_audit.json) / [学習・方策統計](learning_curves.csv) / [音響特徴量](acoustic_features.csv)
+[実行会計](execution.json) / [事前検証](preflight/smoke_audit.json) / [境界検証](preflight/physical_boundary_audit.json) / [モデル再生](replay_audit.json) / [学習監査](training_audit.json) / [既存保護](protection_audit.json) / [容量監査](capacity_final.json) / [計算完了時の最終監査](final_audit.json)
+
+## 保存成果の整理（2026-12-21）
+
+E2-lowの推論モデル・Replayを含む再開checkpoint・全候補/全更新履歴・保存波形（境界スモーク含む）を削除した。286ファイル、615,253,594 bytes（586.75 MiB）。全学習候補の要約、独立評価33点の履歴、Final/Selected等の評価・制御値、音響特徴量、過渡構造の集計値、比較図52枚（E2既存16枚への参照を含む）、条件と事前/最終監査を保持した。
+
+既存のPLAN・manifest・実行時のsource snapshot・artifact_inventory.json・run別summary/hash/図manifestは計算完了時の原本。削除された原データのパスは歴史的な参照として残る。現時点でE2-lowの物理波形再生・途中からの学習再開・スペクトログラム再生成はできない。集計CSVから学習曲線などを再描画できる。
+
+[整理記録と利用可能な成果](maintenance/20261221_cleanup/README.md) / [整理後監査](maintenance/20261221_cleanup/retention_audit.json)。

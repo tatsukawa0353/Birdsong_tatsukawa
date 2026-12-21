@@ -1,32 +1,14 @@
-# 実行・復旧・容量確認
+# 実行・復旧・容量確認（整理後）
 
-サーバ32 CPU、251GiB RAM、他の計算なしを起動前確認。24独立runを24 worker・各1threadで実行。前回のnohup+setsid方式、logind KillUserProcesses=falseを確認。短いno-opプローブが親終了後にPPID1・独立SID・TTYなしで継続した。設定変更なし。
+Issue #35は計算・集計・図生成・監査まで完了済み。E2-lowは不採用とし、2026-12-21にユーザー指定でモデル/Replay/全候補・全更新履歴/波形を削除した。計算当時の設定と実行情報は[PLAN](PLAN.md)、[manifest](manifest.json)、[起動記録](launcher.json)、[ログ](run.log)、[計算完了時の監査](final_audit.json)に残る。実行当時のチェックポイントを必要とする再開コマンドや波形/traceに依存する全後処理は利用できない。
 
-[起動記録](launcher.json)、[進捗](job_progress.json)、[ログ](run.log)。各runのprogress.jsonとSHA256付きrestart/latest.jsonで進捗・再開状態を確認する。
+[REPORT](REPORT.md)から集計CSV・既存図を閲覧できる。[整理記録](maintenance/20261221_cleanup/README.md)に削除と保持の範囲を記載する。学習曲線・集約比較図は保存済みCSVから描画できる。
 
-リポジトリ直下（Deeplearningの親）で、先行プロセス停止を確認後、再開：
+計算当時の候補表gzipの内容一致と容量検査は[candidate_compression_audit](candidate_compression_audit.json)、[capacity_complete](capacity_complete.json)に記録されている。gzip本体は削除対象に含まれる。
 
-```sh
-Deeplearning/.venv-rl/bin/python -m Deeplearning.issue35_run launch --workers 24
-```
-
-全24run学習終了後に後処理だけ停止した場合：
-
-```sh
-Deeplearning/.venv-rl/bin/python -m Deeplearning.issue35_run launch --workers 8 --post-only
-```
-
-既存完了run、再生監査、波形hash一致の特徴量を再利用する。変更が必要な場合は元のPLAN/manifest/実行source snapshotを保持し、修正前後hashと理由・復旧内容を別記録にする。
-
-## Git容量
-
-候補表は直接candidate_scores.csv.gzに可逆圧縮する。元CSVのバイト数・SHA256・全行数と展開結果をcandidate_compression_audit.jsonに記録。前回の生CSVをローカルに保持し、Git管理済gzipと展開バイト一致を確認。今回の新規生CSVは作らない。capacity_preflight.json、capacity_final.json、capacity_complete.jsonで全成果・変更予定ファイル・stage・未push blobを95MiB未満で検査する。
-
-ユーザーがcommit/pushする直前もリポジトリ直下で確認できる（出力があれば該当blobを調査する）。
+Git履歴は書き換えていない。commit/push前のstage・未push blob容量確認はリポジトリ直下で以下を実行できる。
 
 ```sh
 git diff --cached --raw --no-abbrev | awk '{print $4}' | git cat-file --batch-check='%(objectname) %(objecttype) %(objectsize)' | awk '$2=="blob" && $3>=99614720'
 git rev-list --objects '@{u}..HEAD' | git cat-file --batch-check='%(objectname) %(objecttype) %(objectsize) %(rest)' | awk '$2=="blob" && $3>=99614720'
 ```
-
-Git履歴の変更、LFS導入、commit/pushは行わない。
