@@ -1,0 +1,458 @@
+{
+  "A": {
+    "effective": {
+      "learning_rate": 0.0003,
+      "gamma": 1.0,
+      "batch_size": 32,
+      "buffer_size": 50000,
+      "learning_starts": 16,
+      "gradient_steps": 1,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "target_policy_noise": 0.2,
+      "target_noise_clip": 0.5,
+      "n_steps": 1,
+      "use_sde": false,
+      "train_freq": {
+        "frequency": 1,
+        "unit": "step"
+      },
+      "device": "cpu",
+      "net_arch": [
+        128,
+        128
+      ],
+      "optimizer_groups": {
+        "actor": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ],
+        "critic": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ]
+      }
+    },
+    "network": {
+      "actor_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          3
+        ]
+      ],
+      "critic_layers": [
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ]
+      ],
+      "actor_parameters": 18051,
+      "critic_parameters": 36354,
+      "total_policy_parameters": 108810,
+      "activation": "ReLU",
+      "critic_target_parameters": 36354,
+      "actor_target_parameters": 18051,
+      "entropy_parameter_count": 0
+    }
+  },
+  "B": {
+    "effective": {
+      "learning_rate": 0.0003,
+      "gamma": 1.0,
+      "batch_size": 32,
+      "buffer_size": 50000,
+      "learning_starts": 256,
+      "gradient_steps": 1,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "target_policy_noise": 0.2,
+      "target_noise_clip": 0.5,
+      "n_steps": 1,
+      "use_sde": false,
+      "train_freq": {
+        "frequency": 1,
+        "unit": "step"
+      },
+      "device": "cpu",
+      "net_arch": [
+        128,
+        128
+      ],
+      "optimizer_groups": {
+        "actor": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ],
+        "critic": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ]
+      }
+    },
+    "network": {
+      "actor_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          3
+        ]
+      ],
+      "critic_layers": [
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ]
+      ],
+      "actor_parameters": 18051,
+      "critic_parameters": 36354,
+      "total_policy_parameters": 108810,
+      "activation": "ReLU",
+      "critic_target_parameters": 36354,
+      "actor_target_parameters": 18051,
+      "entropy_parameter_count": 0
+    }
+  },
+  "C": {
+    "effective": {
+      "learning_rate": 0.0003,
+      "gamma": 1.0,
+      "batch_size": 32,
+      "buffer_size": 50000,
+      "learning_starts": 256,
+      "gradient_steps": 1,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "target_policy_noise": 0.2,
+      "target_noise_clip": 0.5,
+      "n_steps": 1,
+      "use_sde": false,
+      "train_freq": {
+        "frequency": 1,
+        "unit": "step"
+      },
+      "device": "cpu",
+      "net_arch": [
+        128,
+        128
+      ],
+      "optimizer_groups": {
+        "actor": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ],
+        "critic": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ]
+      }
+    },
+    "network": {
+      "actor_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          3
+        ]
+      ],
+      "critic_layers": [
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ]
+      ],
+      "actor_parameters": 18051,
+      "critic_parameters": 36354,
+      "total_policy_parameters": 108810,
+      "activation": "ReLU",
+      "critic_target_parameters": 36354,
+      "actor_target_parameters": 18051,
+      "entropy_parameter_count": 0
+    }
+  },
+  "D": {
+    "effective": {
+      "learning_rate": 0.0003,
+      "gamma": 1.0,
+      "batch_size": 32,
+      "buffer_size": 50000,
+      "learning_starts": 256,
+      "gradient_steps": 1,
+      "tau": 0.005,
+      "policy_delay": 2,
+      "target_policy_noise": 0.2,
+      "target_noise_clip": 0.5,
+      "n_steps": 1,
+      "use_sde": false,
+      "train_freq": {
+        "frequency": 1,
+        "unit": "step"
+      },
+      "device": "cpu",
+      "net_arch": [
+        128,
+        128
+      ],
+      "optimizer_groups": {
+        "actor": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ],
+        "critic": [
+          {
+            "lr": 0.0003,
+            "betas": [
+              0.9,
+              0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0,
+            "amsgrad": false,
+            "maximize": false,
+            "foreach": null,
+            "capturable": false,
+            "differentiable": false,
+            "fused": null
+          }
+        ]
+      }
+    },
+    "network": {
+      "actor_layers": [
+        [
+          8,
+          128
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          3
+        ]
+      ],
+      "critic_layers": [
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ],
+        [
+          [
+            11,
+            128
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            128,
+            1
+          ]
+        ]
+      ],
+      "actor_parameters": 18051,
+      "critic_parameters": 36354,
+      "total_policy_parameters": 108810,
+      "activation": "ReLU",
+      "critic_target_parameters": 36354,
+      "actor_target_parameters": 18051,
+      "entropy_parameter_count": 0
+    }
+  }
+}

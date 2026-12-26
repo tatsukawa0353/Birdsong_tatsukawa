@@ -48,3 +48,7 @@
 2026-12-21 Issue #35：[MAP8音・外力探索下限拡張](Phase1/CaseA/map_8targets_fe_lower_bound/README.md)。既存E2を参照し、新条件24runを独立学習・比較。
 
 2026-12-21 Issue #36：[MAP8音・SAC/TD3/PPO比較](Phase1/CaseA/map_8targets_algorithm_comparison/README.md)。既存SAC D/E2を参照し、TD3/PPO各24runを比較。
+
+Issue #37 [Case A・目標条件付きSAC（2音・8音）](Phase1/CaseA/map_8targets_gcrl/README.md)
+
+Issue #38 [Case A・単音TD3の探索抑制と発声制御値の比較](Phase1/CaseA/map_8targets_td3_stabilization/README.md)
